@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="mb-8">
+    <h1 class="text-2xl font-bold mb-1">🤖 Управление AI</h1>
+    <p class="text-gray-400 text-sm">Включение / отключение функций и мониторинг расходов</p>
+</div>
+
+<!-- Статистика -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+        <div class="text-xs text-gray-400 mb-1">Всего потрачено</div>
+        <div class="text-2xl font-bold">${{ total_cost }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+        <div class="text-xs text-gray-400 mb-1">За этот месяц</div>
+        <div class="text-2xl font-bold text-yellow-400">${{ month_cost }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+        <div class="text-xs text-gray-400 mb-1">Запросов всего</div>
+        <div class="text-2xl font-bold">{{ total_calls }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+        <div class="text-xs text-gray-400 mb-1">Запросов за месяц</div>
+        <div class="text-2xl font-bold text-blue-400">{{ month_calls }}</div>
+    </div>
+</div>
+
+<!-- Переключатели функций -->
+<div class="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-8">
+    <h2 class="text-lg font-semibold mb-4">Функции</h2>
+    <div class="space-y-4">
+        {% for key, label in features.items() %}
+        <div class="flex items-center justify-between py-3 border-b border-gray-800 last:border-0">
+            <div>
+                <div class="font-medium">{{ label }}</div>
+                <div class="text-xs text-gray-400 mt-0.5">
+                    {% if flags[key] %}
+                    <span class="text-green-400">● Включено</span>
+                    {% else %}
+                    <span class="text-red-400">● Отключено</span>
+                    {% endif %}
+                </div>
+            </div>
+            <form method="post" action="/admin/ai/toggle">
+                <input type="hidden" name="feature" value="{{ key }}">
+                <button type="submit"
+                    class="px-4 py-2 rounded-lg text-sm font-medium transition
+                    {% if flags[key] %}
+                        bg-red-900 hover:bg-red-800 text-red-300 border border-red-700
+                    {% else %}
+                        bg-green-900 hover:bg-green-800 text-green-300 border border-green-700
+                    {% endif %}">
+                    {% if flags[key] %}Отключить{% else %}Включить{% endif %}
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Лог запросов -->
+<div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-800">
+        <h2 class="text-lg font-semibold">Последние запросы</h2>
+    </div>
+    {% if logs %}
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead class="bg-gray-800 text-gray-400 text-xs">
+                <tr>
+                    <th class="px-4 py-3 text-left">Дата</th>
+                    <th class="px-4 py-3 text-left">Пользователь</th>
+                    <th class="px-4 py-3 text-left">Функция</th>
+                    <th class="px-4 py-3 text-right">Whisper (сек)</th>
+                    <th class="px-4 py-3 text-right">Whisper $</th>
+                    <th class="px-4 py-3 text-right">Claude токены</th>
+                    <th class="px-4 py-3 text-right">Claude $</th>
+                    <th class="px-4 py-3 text-right font-semibold">Итого $</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800">
+                {% for log in logs %}
+                <tr class="hover:bg-gray-800/50 transition">
+                    <td class="px-4 py-3 text-gray-400">{{ log.created_at }}</td>
+                    <td class="px-4 py-3">{{ log.user }}</td>
+                    <td class="px-4 py-3">
+                        <span class="bg-blue-900 text-blue-300 text-xs px-2 py-0.5 rounded">{{ log.feature }}</span>
+                    </td>
+                    <td class="px-4 py-3 text-right text-gray-300">{{ log.whisper_sec }}с</td>
+                    <td class="px-4 py-3 text-right text-gray-300">${{ log.whisper_cost }}</td>
+                    <td class="px-4 py-3 text-right text-gray-300">{{ log.claude_in }}↑ {{ log.claude_out }}↓</td>
+                    <td class="px-4 py-3 text-right text-gray-300">${{ log.claude_cost }}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-yellow-400">${{ log.total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="px-6 py-12 text-center text-gray-500">
+        Запросов пока не было
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

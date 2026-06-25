@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Платежи</h1>
+    <span class="text-gray-400 text-sm">{{ rows|length }} записей</span>
+</div>
+
+<div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-800 text-gray-400">
+            <tr>
+                <th class="px-4 py-3 text-left">Пользователь</th>
+                <th class="px-4 py-3 text-left">Тариф</th>
+                <th class="px-4 py-3 text-left">Сумма ⭐</th>
+                <th class="px-4 py-3 text-left">Charge ID</th>
+                <th class="px-4 py-3 text-left">Дата</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+            {% for sub, user in rows %}
+            <tr class="hover:bg-gray-800 transition">
+                <td class="px-4 py-3">
+                    <div class="font-medium">{{ user.first_name or "—" }}</div>
+                    <div class="text-gray-400 text-xs">{{ "@" + user.username if user.username else user.telegram_id }}</div>
+                </td>
+                <td class="px-4 py-3">
+                    {% if sub.tier == "pro" %}
+                        <span class="bg-blue-900 text-blue-300 px-2 py-0.5 rounded text-xs font-medium">PRO</span>
+                    {% else %}
+                        <span class="bg-purple-900 text-purple-300 px-2 py-0.5 rounded text-xs font-medium">TEAM</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3 text-yellow-400 font-medium">{{ sub.stars_amount }} ⭐</td>
+                <td class="px-4 py-3 font-mono text-xs text-gray-400">{{ sub.telegram_payment_charge_id }}</td>
+                <td class="px-4 py-3 text-gray-400 text-xs">{{ sub.created_at.strftime("%d.%m.%Y %H:%M") }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="px-4 py-8 text-center text-gray-500">Платежей нет</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

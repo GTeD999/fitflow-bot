@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6">Дашборд</h1>
+
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+    <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <div class="text-gray-400 text-sm mb-1">Пользователи</div>
+        <div class="text-3xl font-bold text-white">{{ stats.total_users }}</div>
+    </div>
+    <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <div class="text-gray-400 text-sm mb-1">Активных подписок</div>
+        <div class="text-3xl font-bold text-green-400">{{ stats.active_subscriptions }}</div>
+    </div>
+    <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <div class="text-gray-400 text-sm mb-1">PRO</div>
+        <div class="text-3xl font-bold text-blue-400">{{ stats.pro_subscribers }}</div>
+    </div>
+    <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <div class="text-gray-400 text-sm mb-1">TEAM</div>
+        <div class="text-3xl font-bold text-purple-400">{{ stats.team_subscribers }}</div>
+    </div>
+    <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+        <div class="text-gray-400 text-sm mb-1">Доход ⭐</div>
+        <div class="text-3xl font-bold text-yellow-400">{{ stats.total_revenue_stars }}</div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <a href="/admin/users" class="bg-gray-900 rounded-xl p-5 border border-gray-800 hover:border-gray-600 transition">
+        <div class="text-lg font-semibold mb-1">👥 Пользователи</div>
+        <div class="text-gray-400 text-sm">Список, поиск, профили</div>
+    </a>
+    <a href="/admin/subscriptions" class="bg-gray-900 rounded-xl p-5 border border-gray-800 hover:border-gray-600 transition">
+        <div class="text-lg font-semibold mb-1">💎 Подписки</div>
+        <div class="text-gray-400 text-sm">Активные, истёкшие, подарочные</div>
+    </a>
+    <a href="/admin/grant" class="bg-blue-900 rounded-xl p-5 border border-blue-700 hover:border-blue-500 transition">
+        <div class="text-lg font-semibold mb-1">🎁 Выдать подписку</div>
+        <div class="text-gray-300 text-sm">Бесплатно для друзей и тестеров</div>
+    </a>
+</div>
+
+{% endblock %}

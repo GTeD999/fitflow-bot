@@ -1,0 +1,3656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>FitFlow</title>
+<script>window.__APP_VERSION__ = "20260501-3";</script>
+
+<!-- Apple system fonts: SF Pro Display, SF Pro Text, SF Mono -->
+<link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sf-pro-display"/>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sf-pro-text"/>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sf-mono"/>
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/new-york"/>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  /* Backgrounds — pure Apple black */
+  --bg-primary:    #000000;
+  --bg-secondary:  #0A0A0A;
+  --bg-card:       rgba(28, 28, 30, 0.92);
+  --bg-card-solid: #1C1C1E;
+  --bg-tertiary:   #2C2C2E;
+  --bg-grouped:    #1C1C1E;
+
+  /* Accents — Apple-inspired */
+  --accent:           #FF6B35;            /* warm orange (energy) */
+  --accent-2:         #FF3B30;            /* iOS Red */
+  --accent-grad:      linear-gradient(135deg, #FF6B35 0%, #FF3B30 100%);
+  --blue:             #007AFF;            /* iOS Blue */
+  --blue-grad:        linear-gradient(135deg, #0A84FF 0%, #007AFF 100%);
+  --green:            #30D158;            /* iOS Green */
+  --green-grad:       linear-gradient(135deg, #34C759 0%, #30D158 100%);
+  --purple:           #BF5AF2;            /* iOS Purple */
+  --pink:             #FF2D92;            /* Apple Watch Activity Move ring */
+  --yellow:           #FFD60A;
+  --teal:             #5AC8FA;
+
+  /* Text */
+  --text-primary:   #FFFFFF;
+  --text-secondary: rgba(235, 235, 245, 0.6);
+  --text-tertiary:  rgba(235, 235, 245, 0.3);
+  --text-quat:      rgba(235, 235, 245, 0.18);
+
+  /* Separators */
+  --separator:       rgba(255, 255, 255, 0.08);
+  --separator-bold:  rgba(255, 255, 255, 0.16);
+
+  /* Radii */
+  --r-card: 20px;
+  --r-btn: 14px;
+  --r-pill: 999px;
+  --r-sm: 10px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.45);
+  --shadow-elev: 0 10px 40px rgba(0,0,0,0.55);
+
+  /* Effects */
+  --blur: blur(24px) saturate(180%);
+
+  /* Easing — Apple spring & standard */
+  --ease-out:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --t-fast:   .15s var(--ease-out);
+  --t-norm:   .3s var(--ease-out);
+  --t-spring: .45s var(--ease-spring);
+
+  /* Sizes */
+  --tabbar-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display';
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Apple type ramp — SF Pro Display for headings, SF Pro Text for UI/body */
+.serif { font-family: 'New York', -apple-system, ui-serif; letter-spacing: -0.01em; }
+code, pre, kbd, samp, .mono { font-family: 'SF Mono', ui-monospace, Menlo, monospace; }
+
+#root { height: 100%; display: flex; flex-direction: column; }
+
+/* hide scrollbars */
+::-webkit-scrollbar { width: 0; height: 0; display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+button { cursor: pointer; }
+
+/* ─── Typography ─────────────────────────────────────────── */
+h1, .h1 { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont; font-size: 34px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+h2, .h2 { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont; font-size: 28px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.15; }
+h3, .h3 { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont; font-size: 22px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.2; }
+.text-lg { font-size: 17px; font-weight: 600; }
+.text-md { font-size: 15px; }
+.text-sm { font-size: 13px; }
+.text-xs { font-size: 11px; }
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.muted { color: var(--text-secondary); }
+.muted-2 { color: var(--text-tertiary); }
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.app { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-primary); }
+.page {
+  flex: 1; overflow-y: auto;
+  padding-top: max(16px, var(--safe-top));
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 12px);
+  -webkit-overflow-scrolling: touch;
+}
+.content { padding: 0 16px; }
+
+.fade-in { animation: fadeIn .35s var(--ease-out) both; }
+.slide-up { animation: slideUp .4s var(--ease-out) both; }
+.spring-in { animation: springIn .55s var(--ease-spring) both; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes springIn { 0% { opacity: 0; transform: scale(.92); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.04); opacity: .85; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes ringDraw { from { stroke-dashoffset: var(--circ); } to { stroke-dashoffset: var(--off); } }
+
+/* ─── Cards ──────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  contain: layout style;
+}
+.card-flat {
+  background: var(--bg-card-solid);
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 12px;
+  contain: layout style;
+}
+.card-tappable { transition: transform var(--t-fast); }
+.card-tappable:active { transform: scale(.97); }
+.card-hero {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 107, 53, 0.35) 0%, transparent 60%),
+    radial-gradient(80% 60% at 0% 100%, rgba(255, 59, 48, 0.18) 0%, transparent 60%),
+    var(--bg-card-solid);
+  border-radius: 24px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-elev);
+  position: relative;
+  overflow: hidden;
+}
+
+/* grouped iOS list */
+.grouped { background: var(--bg-grouped); border-radius: var(--r-card); overflow: hidden; }
+.grouped-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--separator);
+  min-height: 56px;
+  transition: background-color var(--t-fast);
+}
+.grouped-row:last-child { border-bottom: none; }
+.grouped-row.tappable:active { background-color: rgba(255,255,255,0.05); }
+.grouped-row .gr-label { flex: 1; font-size: 17px; }
+.grouped-row .gr-value { color: var(--text-secondary); font-size: 15px; }
+.grouped-row .gr-chev { color: var(--text-tertiary); font-size: 18px; }
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 56px; padding: 0 22px;
+  border-radius: var(--r-btn);
+  font-size: 17px; font-weight: 600; letter-spacing: -0.2px;
+  transition: transform var(--t-fast), opacity var(--t-fast);
+  user-select: none;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; pointer-events: none; }
+.btn-full { width: 100%; }
+.btn-sm { height: 44px; padding: 0 16px; font-size: 15px; border-radius: 12px; }
+.btn-icon { width: 44px; padding: 0; }
+
+.btn-primary {
+  color: #fff; background: var(--accent-grad);
+  box-shadow: 0 8px 24px rgba(255, 59, 48, 0.32), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.btn-blue {
+  color: #fff; background: var(--blue-grad);
+  box-shadow: 0 8px 24px rgba(0, 122, 255, 0.32), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.btn-success {
+  color: #fff; background: var(--green-grad);
+  box-shadow: 0 8px 24px rgba(48, 209, 88, 0.28), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+.btn-secondary { background: rgba(255,255,255,0.08); color: var(--text-primary); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.btn-ghost     { background: transparent; color: var(--accent); }
+.btn-danger    { background: rgba(255, 59, 48, 0.14); color: var(--accent-2); }
+
+/* ─── Pill / badges ──────────────────────────────────────── */
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 24px; padding: 0 10px;
+  border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 600; letter-spacing: -0.1px;
+  white-space: nowrap;
+}
+.pill-orange { background: rgba(255, 107, 53, 0.16); color: var(--accent); }
+.pill-blue   { background: rgba(0, 122, 255, 0.16);  color: var(--blue); }
+.pill-green  { background: rgba(48, 209, 88, 0.16);  color: var(--green); }
+.pill-purple { background: rgba(191, 90, 242, 0.16); color: var(--purple); }
+.pill-yellow { background: rgba(255, 214, 10, 0.16); color: var(--yellow); }
+.pill-glass  { background: rgba(255,255,255,0.1);    color: #fff; backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+
+/* ─── Stat tiles ─────────────────────────────────────────── */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.stat-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.stat-tile {
+  background: var(--bg-card-solid);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 4px;
+  position: relative; overflow: hidden;
+}
+.stat-tile .label { font-size: 12px; color: var(--text-secondary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-tile .val   { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ─── Inputs ─────────────────────────────────────────────── */
+.input {
+  width: 100%; height: 52px;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  padding: 0 16px;
+  color: var(--text-primary);
+  font-size: 17px;
+  transition: background-color var(--t-fast);
+}
+.input:focus { background: rgba(255,255,255,0.12); }
+textarea.input { height: auto; padding: 14px 16px; resize: none; line-height: 1.4; }
+.input-label { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500; padding-left: 4px; }
+
+/* ─── Segmented control (Apple-style) ───────────────────── */
+.segmented {
+  display: flex; gap: 2px; padding: 2px;
+  background: rgba(118,118,128,0.18);
+  border-radius: 10px;
+}
+.segmented > button {
+  flex: 1;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  transition: all var(--t-fast);
+  letter-spacing: -0.08px;
+}
+.segmented > button.active {
+  background: var(--bg-card-solid);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ─── Macro bars ────────────────────────────────────────── */
+.macro-bar {
+  height: 6px; border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.macro-bar > div {
+  height: 100%;
+  border-radius: 6px;
+  transition: width var(--t-norm);
+}
+
+.macro-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px; margin-top: 6px;
+}
+.macro-tile {
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+}
+.macro-tile .label { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+.macro-tile .val   { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+.macro-tile .sub   { font-size: 10px; color: var(--text-tertiary); margin-top: 2px; }
+
+/* ─── Choice grid (segmented selection) ─────────────────── */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.choice {
+  background: var(--bg-card-solid);
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  transition: all var(--t-fast);
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.choice:active { transform: scale(.97); }
+.choice.selected {
+  background: rgba(255, 107, 53, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.16);
+}
+.choice-icon { font-size: 26px; }
+.choice-label { font-size: 15px; font-weight: 600; }
+.choice-sub { font-size: 12px; color: var(--text-secondary); }
+
+/* segmented control */
+.segmented {
+  display: flex; gap: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  padding: 3px;
+  margin-bottom: 16px;
+}
+.segmented .seg {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 14px; font-weight: 600;
+  text-align: center;
+  color: var(--text-secondary);
+  transition: all var(--t-fast);
+  cursor: pointer;
+}
+.segmented .seg.active {
+  background: rgba(255,255,255,0.16);
+  color: var(--text-primary);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* ─── Tab bar ────────────────────────────────────────────── */
+.tabbar {
+  height: calc(var(--tabbar-h) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: rgba(20, 20, 22, 0.78);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-top: 0.5px solid var(--separator);
+  display: flex; align-items: stretch;
+  flex-shrink: 0;
+}
+.tab-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px;
+  color: var(--text-tertiary);
+  transition: color var(--t-fast);
+  cursor: pointer;
+  position: relative;
+}
+.tab-item.active { color: var(--accent); }
+.tab-item .tab-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1px; white-space: nowrap; }
+@media (max-width: 380px) {
+  .tab-item .tab-label { font-size: 9px; }
+}
+.tab-item svg { width: 22px; height: 22px; transition: transform var(--t-fast); }
+.tab-item.active svg { transform: scale(1.05); }
+.tab-dot {
+  position: absolute; top: 6px;
+  width: 4px; height: 4px; border-radius: 999px;
+  background: var(--accent);
+  opacity: 0; transform: scale(.6);
+  transition: all var(--t-fast);
+}
+.tab-item.active .tab-dot { opacity: 1; transform: scale(1); }
+
+/* ─── Spinner / skeleton ─────────────────────────────────── */
+.spinner {
+  width: 28px; height: 28px;
+  border: 2.5px solid rgba(255,255,255,0.16);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+.loader-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 200px; }
+.skeleton {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 12px;
+}
+
+/* ─── Activity rings ─────────────────────────────────────── */
+.activity-rings { display: flex; align-items: center; gap: 16px; }
+.activity-rings .rings-svg { width: 116px; height: 116px; flex-shrink: 0; }
+.ring-track { fill: none; stroke-width: 10; stroke-linecap: round; }
+.ring-fill  { fill: none; stroke-width: 10; stroke-linecap: round; transform-origin: 58px 58px; transform: rotate(-90deg); animation: ringDraw 1.1s var(--ease-out) both; }
+.ring-info { display: flex; flex-direction: column; gap: 6px; }
+.ring-info .legend { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.ring-info .legend-dot { width: 10px; height: 10px; border-radius: 999px; }
+
+/* ─── Mini bar chart (week) ──────────────────────────────── */
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 100px; padding: 0 4px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar {
+  width: 100%; min-height: 4px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+  transition: height var(--t-spring);
+}
+.bar.today { background: linear-gradient(180deg, var(--green) 0%, #22a445 100%); box-shadow: 0 0 0 2px rgba(48, 209, 88, 0.18); }
+.bar.empty { background: rgba(255,255,255,0.08); }
+.bar-day { font-size: 11px; color: var(--text-tertiary); font-weight: 500; }
+
+/* ─── Workout set row ────────────────────────────────────── */
+.set-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto 1fr 40px;
+  align-items: center; gap: 8px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--separator);
+}
+.set-row:last-child { border-bottom: none; }
+.set-num { font-size: 14px; color: var(--text-tertiary); font-weight: 600; text-align: center; }
+.set-input {
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  font-size: 17px; font-weight: 600;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--t-fast);
+}
+.set-input:focus { background: rgba(255,255,255,0.14); }
+.set-sep { color: var(--text-tertiary); font-size: 14px; text-align: center; }
+.set-check {
+  width: 36px; height: 36px;
+  border-radius: 11px;
+  border: 2px solid rgba(255,255,255,0.16);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t-fast);
+  cursor: pointer;
+}
+.set-check.done {
+  background: var(--green); border-color: var(--green); color: #fff;
+  box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.18);
+}
+
+/* ─── Progress bar ───────────────────────────────────────── */
+.progress { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent-grad); border-radius: 3px; transition: width .5s var(--ease-out); }
+
+/* ─── Section title (grouped lists) ──────────────────────── */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 22px 4px 10px;
+}
+
+/* ─── Empty state ────────────────────────────────────────── */
+.empty { text-align: center; padding: 56px 24px; color: var(--text-secondary); }
+.empty-icon-wrap {
+  width: 72px; height: 72px; margin: 0 auto 16px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+}
+.empty-title { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+.empty-sub { font-size: 15px; line-height: 1.45; max-width: 280px; margin: 0 auto; }
+
+/* ─── Bottom sheet ───────────────────────────────────────── */
+.sheet-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex; align-items: flex-end;
+  animation: fadeIn .25s var(--ease-out);
+}
+.sheet {
+  width: 100%;
+  background: var(--bg-card-solid);
+  border-radius: 24px 24px 0 0;
+  padding: 12px 16px calc(20px + var(--safe-bottom));
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+  animation: sheetUp .42s var(--ease-spring) both;
+}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-handle { width: 40px; height: 4px; background: rgba(255,255,255,0.18); border-radius: 999px; margin: 0 auto 14px; }
+
+/* ─── Avatar / profile ───────────────────────────────────── */
+.avatar {
+  width: 72px; height: 72px; border-radius: 24px;
+  background: var(--accent-grad);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 700; color: #fff;
+  box-shadow: 0 8px 24px rgba(255, 59, 48, 0.32);
+}
+
+/* ─── Chip select ────────────────────────────────────────── */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 600;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.chip.active { background: var(--accent); color: #fff; }
+.chip:active { transform: scale(.96); }
+
+/* ─── Step dots ──────────────────────────────────────────── */
+.step-dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 16px; }
+.step-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.16); transition: all var(--t-norm); }
+.step-dot.done { background: var(--accent); }
+.step-dot.active { width: 22px; border-radius: 3px; background: var(--accent); }
+
+/* ─── Misc ───────────────────────────────────────────────── */
+.gradient-text { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row-spread { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.divider { height: 0.5px; background: var(--separator); margin: 12px 0; }
+.spacer-sm { height: 8px; } .spacer-md { height: 16px; } .spacer-lg { height: 24px; }
+.touch-target { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.no-shrink { flex-shrink: 0; }
+.ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ─── Diagnostics (vanilla, runs before React) ─────────────── */
+window.__diag = {
+  enabled: false,
+  logs: [],
+  listeners: [],
+  cap: 200,
+  push(level, ...args) {
+    const ts = new Date().toISOString().slice(11, 23);
+    const text = args.map(a => {
+      if (a instanceof Error) return `${a.name}: ${a.message}`;
+      if (typeof a === 'object') { try { return JSON.stringify(a); } catch { return String(a); } }
+      return String(a);
+    }).join(' ');
+    this.logs.push({ ts, level, text });
+    if (this.logs.length > this.cap) this.logs.shift();
+    this.listeners.forEach(l => { try { l(); } catch {} });
+  },
+  subscribe(fn) { this.listeners.push(fn); return () => { this.listeners = this.listeners.filter(x => x !== fn); }; },
+  clear() { this.logs = []; this.listeners.forEach(l => { try { l(); } catch {} }); },
+  open() { this.enabled = true; this.listeners.forEach(l => { try { l(); } catch {} }); },
+};
+['log','info','warn','error'].forEach(level => {
+  const orig = console[level].bind(console);
+  console[level] = (...args) => { try { window.__diag.push(level, ...args); } catch {} orig(...args); };
+});
+window.addEventListener('error', e => {
+  window.__diag.push('error', '[window.error]', e.message, e.filename + ':' + e.lineno);
+  window.__diag.open();
+});
+window.addEventListener('unhandledrejection', e => {
+  const r = e.reason;
+  const msg = (r && (r.stack || r.message)) || String(r);
+  window.__diag.push('error', '[unhandledrejection]', msg);
+  window.__diag.open();
+});
+console.info('[boot] FitFlow', window.__APP_VERSION__, 'tg?', !!window.Telegram?.WebApp,
+             'initData.len=', window.Telegram?.WebApp?.initData?.length || 0,
+             'platform=', window.Telegram?.WebApp?.platform);
+</script>
+<script type="text/babel" data-presets="react">
+
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+const tg = window.Telegram?.WebApp;
+
+/* ─── Telegram WebApp setup ──────────────────────────────── */
+try {
+  tg?.ready();
+  tg?.expand();
+  tg?.setHeaderColor && tg.setHeaderColor('#000000');
+  tg?.setBackgroundColor && tg.setBackgroundColor('#000000');
+  tg?.enableClosingConfirmation && tg.enableClosingConfirmation();
+} catch (e) { console.warn('[tg] setup failed:', e.message); }
+
+/* ─── API ────────────────────────────────────────────────── */
+const api = (() => {
+  const base = '/webapp/api';
+  const headers = () => ({ 'Content-Type': 'application/json', 'X-Init-Data': tg?.initData || '' });
+  const req = async (path, opts = {}) => {
+    const method = opts.method || 'GET';
+    const t0 = performance.now();
+    console.info(`[api] → ${method} ${path}`);
+    let r;
+    try {
+      r = await fetch(base + path, { headers: headers(), ...opts });
+    } catch (netErr) {
+      console.error(`[api] ✖ ${method} ${path} network error`, netErr.message);
+      window.__diag.open();
+      throw new Error('Сеть недоступна: ' + netErr.message);
+    }
+    const dt = Math.round(performance.now() - t0);
+    if (!r.ok) {
+      const text = await r.text().catch(() => '');
+      let detail = '';
+      let parsed = null;
+      try { parsed = JSON.parse(text); detail = parsed?.detail ?? ''; } catch { detail = text.slice(0, 200); }
+
+      if (r.status === 402 && detail && typeof detail === 'object' && detail.code === 'free_limit') {
+        console.warn(`[api] ✖ ${method} ${path} → 402 free_limit kind=${detail.kind} ${detail.used}/${detail.limit}`);
+        window.dispatchEvent(new CustomEvent('fitflow:paywall', { detail }));
+        const err = new Error('free_limit');
+        err.paywall = true;
+        err.info = detail;
+        throw err;
+      }
+
+      const msg = typeof detail === 'string' ? detail : (detail && detail.message) || `Ошибка ${r.status}`;
+      console.error(`[api] ✖ ${method} ${path} → HTTP ${r.status} (${dt}ms) ${msg}`);
+      window.__diag.open();
+      throw new Error(msg);
+    }
+    console.info(`[api] ← ${method} ${path} OK (${dt}ms)`);
+    return r.json();
+  };
+  return {
+    getMe: () => req('/me'),
+    updateMe: d => req('/me', { method:'PUT', body:JSON.stringify(d) }),
+    getPlans: () => req('/plans'),
+    deletePlan: id => req(`/plans/${id}`, { method:'DELETE' }),
+    aiGenerate: d => req('/plans/ai-generate', { method:'POST', body:JSON.stringify(d) }),
+    aiRefine: d => req('/plans/ai-refine', { method:'POST', body:JSON.stringify(d) }),
+    confirmPlan: d => req('/plans', { method:'POST', body:JSON.stringify(d) }),
+    updatePlan: (id, d) => req(`/plans/${id}`, { method:'PUT', body:JSON.stringify(d) }),
+    activatePlan: id => req(`/plans/${id}/activate`, { method:'POST' }),
+    getStats: () => req('/stats'),
+    getRecentWorkouts: () => req('/workouts/recent'),
+    startWorkout: plan_day_id => req('/workouts/start', { method:'POST', body:JSON.stringify({ plan_day_id }) }),
+    updateSets: (id, sets) => req(`/workouts/${id}/sets`, { method:'PUT', body:JSON.stringify({ sets }) }),
+    completeWorkout: id => req(`/workouts/${id}/complete`, { method:'POST' }),
+    getExercises: cat => req(`/exercises?category=${cat||''}`),
+    getLimits: () => req('/limits'),
+    createInvoice: (tier='pro') => req('/payments/invoice', { method:'POST', body:JSON.stringify({ tier }) }),
+
+    /* ─── Nutrition ─── */
+    nutritionProfile:    () => req('/nutrition/profile'),
+    nutritionPutProfile: d => req('/nutrition/profile', { method:'PUT', body:JSON.stringify(d) }),
+    nutritionCalc:       d => req('/nutrition/calc',    { method:'POST', body:JSON.stringify(d) }),
+    nutritionListPlans:  () => req('/nutrition/plans'),
+    nutritionCreatePlan: d => req('/nutrition/plans',   { method:'POST', body:JSON.stringify(d) }),
+    nutritionUpdatePlan: (id, d) => req(`/nutrition/plans/${id}`, { method:'PUT', body:JSON.stringify(d) }),
+    nutritionDeletePlan: id => req(`/nutrition/plans/${id}`, { method:'DELETE' }),
+    nutritionActivatePlan: id => req(`/nutrition/plans/${id}/activate`, { method:'POST' }),
+    nutritionGetLog:     d => req(`/nutrition/log${d ? `?date=${d}` : ''}`),
+    nutritionAddLog:     d => req('/nutrition/log', { method:'POST', body:JSON.stringify(d) }),
+    nutritionDelLog:     id => req(`/nutrition/log/${id}`, { method:'DELETE' }),
+    nutritionLogFromPlan: d => req('/nutrition/log/from-plan', { method:'POST', body:JSON.stringify(d) }),
+    nutritionClearDay:   d => req(`/nutrition/log${d ? `?date=${d}` : ''}`, { method:'DELETE' }),
+    nutritionAIGenerate: d => req('/nutrition/plans/ai-generate', { method:'POST', body:JSON.stringify(d) }),
+  };
+})();
+
+/* ─── Haptic ─────────────────────────────────────────────── */
+const haptic = {
+  light:   () => tg?.HapticFeedback?.impactOccurred?.('light'),
+  medium:  () => tg?.HapticFeedback?.impactOccurred?.('medium'),
+  rigid:   () => tg?.HapticFeedback?.impactOccurred?.('rigid'),
+  soft:    () => tg?.HapticFeedback?.impactOccurred?.('soft'),
+  success: () => tg?.HapticFeedback?.notificationOccurred?.('success'),
+  warning: () => tg?.HapticFeedback?.notificationOccurred?.('warning'),
+  error:   () => tg?.HapticFeedback?.notificationOccurred?.('error'),
+  select:  () => tg?.HapticFeedback?.selectionChanged?.(),
+};
+
+/* ─── SF Symbols-like SVG icons ──────────────────────────── */
+const Icon = ({ name, size = 24, color = 'currentColor', strokeWidth = 2 }) => {
+  const props = {
+    width: size, height: size, viewBox: '0 0 24 24',
+    fill: 'none', stroke: color, strokeWidth, strokeLinecap: 'round', strokeLinejoin: 'round',
+  };
+  const paths = {
+    home:        <><path d="M3 12L12 3l9 9"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></>,
+    plans:       <><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></>,
+    workout:     <><path d="M6 4v16M18 4v16M2 8v8M22 8v8M6 12h12"/></>,
+    stats:       <><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></>,
+    profile:     <><circle cx="12" cy="8" r="4"/><path d="M3 21c0-4 4-7 9-7s9 3 9 7"/></>,
+    play:        <><path d="M5 4l14 8-14 8z" fill={color} stroke="none"/></>,
+    pause:       <><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></>,
+    plus:        <><path d="M12 5v14M5 12h14"/></>,
+    chevright:   <><path d="M9 6l6 6-6 6"/></>,
+    chevleft:    <><path d="M15 6l-9 6 9 6"/></>,
+    chevdown:    <><path d="M6 9l6 6 6-6"/></>,
+    check:       <><path d="M5 12l5 5L20 7"/></>,
+    close:       <><path d="M6 6l12 12M18 6L6 18"/></>,
+    back:        <><path d="M15 6l-7 6 7 6"/></>,
+    flame:       <><path d="M12 2s4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 1-3s-1 4-3 5a6 6 0 1 0 12 0c0-5-6-11-6-11z"/></>,
+    sparkle:     <><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></>,
+    trash:       <><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></>,
+    edit:        <><path d="M12 20h9M16.5 3.5a2 2 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></>,
+    settings:    <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></>,
+    refresh:     <><path d="M3 12a9 9 0 0 1 15.5-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.4L3 16M3 21v-5h5"/></>,
+    arrowright:  <><path d="M5 12h14M12 5l7 7-7 7"/></>,
+    bug:         <><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M19 7l-3 2M5 7l3 2M19 13h-3M5 13h3M19 19l-3-2M5 19l3-2M9 6V4a3 3 0 0 1 6 0v2"/></>,
+    crown:       <><path d="M2 7l5 5 5-7 5 7 5-5-2 12H4z"/></>,
+    bolt:        <><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></>,
+    target:      <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill={color} stroke="none"/></>,
+    flag:        <><path d="M4 21V4a2 2 0 0 1 2-2h11l-2 5 2 5H6"/></>,
+    medal:       <><circle cx="12" cy="14" r="6"/><path d="M8 14l-4-9h4l4 6M16 14l4-9h-4l-4 6"/></>,
+    timer:       <><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 7v0"/></>,
+    clipboard:   <><rect x="6" y="4" width="12" height="18" rx="2"/><path d="M9 4V2h6v2"/></>,
+    sliders:     <><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill={color} stroke="none"/><circle cx="16" cy="12" r="2" fill={color} stroke="none"/><circle cx="10" cy="18" r="2" fill={color} stroke="none"/></>,
+    user:        <><circle cx="12" cy="8" r="4"/><path d="M3 21c0-4 4-7 9-7s9 3 9 7"/></>,
+    dumbbell:    <><path d="M6 4v16M18 4v16M2 8v8M22 8v8M6 12h12"/></>,
+    apple:       <><path d="M12 7c0-2 2-4 5-4-.4 2.5-2 4-5 4z"/><path d="M16 8c2.8 0 5 2.4 5 6 0 4.4-3 8-6 8-1.5 0-2-.7-3-.7s-1.5.7-3 .7c-3 0-6-3.6-6-8 0-3.6 2.2-6 5-6 1.5 0 2.5.8 4 .8s2.5-.8 4-.8z"/></>,
+    leaf:        <><path d="M5 21c4-3 6-7 7-13 4 1 7 5 7 9 0 5-4 5-7 5s-7-1-7-1z"/><path d="M5 21c2-5 6-9 12-11"/></>,
+    drop:        <><path d="M12 3s7 8 7 13a7 7 0 1 1-14 0c0-5 7-13 7-13z"/></>,
+    fork:        <><path d="M7 2v8a3 3 0 0 0 6 0V2M10 11v11M17 2c-2 0-3 2-3 5v6h3V2zM17 13v9"/></>,
+    scale:       <><path d="M3 6h18l-3 5h-3l-2-5h-2l-2 5H6L3 6z"/><path d="M5 11h14v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/></>,
+    minus:       <><path d="M5 12h14"/></>,
+  };
+  return <svg {...props}>{paths[name] || <circle cx="12" cy="12" r="9"/>}</svg>;
+};
+
+/* ─── Limits context (free-tier usage tracking) ──────────── */
+const LimitsContext = React.createContext({ limits: null, reload: () => {} });
+
+function LimitsProvider({ children }) {
+  const [limits, setLimits] = useState(null);
+
+  const reload = useCallback(() => {
+    api.getLimits().then(setLimits).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    reload();
+    const onUpgraded = () => reload();
+    window.addEventListener('fitflow:upgraded', onUpgraded);
+    window.addEventListener('fitflow:limits-changed', onUpgraded);
+    return () => {
+      window.removeEventListener('fitflow:upgraded', onUpgraded);
+      window.removeEventListener('fitflow:limits-changed', onUpgraded);
+    };
+  }, [reload]);
+
+  return (
+    <LimitsContext.Provider value={{ limits, reload }}>
+      {children}
+    </LimitsContext.Provider>
+  );
+}
+
+const useLimits = () => React.useContext(LimitsContext);
+
+/* ─── Paywall (free-limit reached) ────────────────────────── */
+const _PAYWALL_LABELS = {
+  plans:         { title: 'Лимит планов исчерпан',         label: 'планов' },
+  workouts_week: { title: 'Лимит тренировок на этой неделе', label: 'тренировок' },
+  ai_today:      { title: 'Лимит AI-запросов на сегодня',     label: 'AI-запросов' },
+};
+
+function Paywall() {
+  const [info, setInfo] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const handler = e => { haptic.warning(); setInfo(e.detail); };
+    window.addEventListener('fitflow:paywall', handler);
+    return () => window.removeEventListener('fitflow:paywall', handler);
+  }, []);
+
+  const buy = async () => {
+    setBusy(true);
+    try {
+      const { invoice_link } = await api.createInvoice('pro');
+      const opened = tg?.openInvoice?.(invoice_link, status => {
+        if (status === 'paid') {
+          haptic.success();
+          window.dispatchEvent(new CustomEvent('fitflow:upgraded'));
+          setInfo(null);
+        } else if (status === 'failed') {
+          haptic.error();
+        } else if (status === 'cancelled') {
+          haptic.warning();
+        }
+        setBusy(false);
+      });
+      if (opened === undefined) {
+        // fallback when tg.openInvoice unavailable — open link in browser
+        window.open(invoice_link, '_blank');
+        setBusy(false);
+      }
+    } catch (e) {
+      haptic.error();
+      setBusy(false);
+    }
+  };
+
+  if (!info) return null;
+  const meta = _PAYWALL_LABELS[info.kind] || { title: 'Лимит исчерпан', label: '' };
+
+  return (
+    <Sheet open={!!info} onClose={() => setInfo(null)}>
+      <div style={{ textAlign: 'center', padding: '4px 4px 4px' }}>
+        <div style={{ width: 64, height: 64, borderRadius: 20, margin: '0 auto 14px',
+                      background: 'var(--accent-grad)', display: 'flex',
+                      alignItems: 'center', justifyContent: 'center',
+                      boxShadow: '0 12px 32px rgba(255,59,48,0.32)' }}>
+          <Icon name="crown" size={28} color="#fff"/>
+        </div>
+        <h3 style={{ marginBottom: 6 }}>{meta.title}</h3>
+        <p className="muted text-md" style={{ marginBottom: 18 }}>
+          В бесплатной версии — <b className="tnum">{info.used}/{info.limit}</b> {meta.label}.
+          Сними ограничения с FitFlow PRO.
+        </p>
+
+        <div className="card" style={{ marginBottom: 16, textAlign: 'left' }}>
+          <div className="row-spread" style={{ marginBottom: 10 }}>
+            <span style={{ fontWeight: 700, fontSize: 17 }}>FitFlow PRO</span>
+            <span className="tnum" style={{ fontWeight: 700, color: 'var(--accent)' }}>350 ⭐ / мес.</span>
+          </div>
+          <ul style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {[
+              'Безлимитные планы тренировок',
+              'Безлимитные тренировки',
+              'AI-тренер без ограничений',
+              'Голосовой ввод плана',
+            ].map(t => (
+              <li key={t} className="row" style={{ gap: 10 }}>
+                <span style={{ width: 22, height: 22, borderRadius: 6, background: 'rgba(48,209,88,0.16)',
+                               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon name="check" size={14} color="#30D158"/>
+                </span>
+                <span className="text-md">{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Btn full variant="primary" icon="crown" onClick={buy} disabled={busy}>
+          {busy ? 'Открываем оплату…' : 'Оформить PRO — 350 ⭐'}
+        </Btn>
+        <div className="spacer-sm"/>
+        <Btn full variant="secondary" onClick={() => setInfo(null)}>Не сейчас</Btn>
+      </div>
+    </Sheet>
+  );
+}
+
+/* ─── Diagnostic panel ───────────────────────────────────── */
+function DebugPanel() {
+  const [open, setOpen] = useState(!!window.__diag.enabled);
+  const [logs, setLogs] = useState([...window.__diag.logs]);
+  useEffect(() => {
+    const sync = () => { setLogs([...window.__diag.logs]); setOpen(o => o || window.__diag.enabled); };
+    return window.__diag.subscribe(sync);
+  }, []);
+
+  const copy = async () => {
+    const txt = logs.map(l => `${l.ts} [${l.level}] ${l.text}`).join('\n');
+    try { await navigator.clipboard.writeText(txt); haptic.success(); } catch { haptic.error(); }
+  };
+
+  if (!open) {
+    return (
+      <button onClick={() => { setOpen(true); window.__diag.open(); }}
+        aria-label="Открыть диагностику"
+        style={{
+          position:'fixed', bottom:`calc(${getComputedStyle(document.documentElement).getPropertyValue('--tabbar-h')||'64px'} + var(--safe-bottom) + 16px)`, right:12,
+          zIndex:9990, background:'rgba(28,28,30,0.92)', backdropFilter:'var(--blur)',
+          color:'#fff', borderRadius:999, padding:'8px 12px', fontSize:11, fontWeight:600,
+          boxShadow:'0 4px 14px rgba(0,0,0,.5)', display:'flex', alignItems:'center', gap:6,
+          opacity: logs.length > 0 ? 1 : .35,
+        }}>
+        <Icon name="bug" size={14}/> {logs.length}
+      </button>
+    );
+  }
+
+  const colors = { error:'#FF453A', warn:'#FFD60A', info:'#5AC8FA', log:'#EBEBF5' };
+  return (
+    <div style={{position:'fixed',inset:0,zIndex:10000,background:'rgba(0,0,0,0.88)',
+                 display:'flex',flexDirection:'column',backdropFilter:'blur(8px)'}}>
+      <div style={{display:'flex',alignItems:'center',gap:8,padding:'14px 16px',
+                   background:'#1C1C1E',borderBottom:'0.5px solid var(--separator)'}}>
+        <Icon name="bug" size={18}/>
+        <span style={{fontWeight:700,fontSize:15,flex:1}}>Диагностика · {window.__APP_VERSION__}</span>
+        <button onClick={copy} className="btn btn-secondary btn-sm" style={{height:36}}>Копировать</button>
+        <button onClick={() => window.__diag.clear()} className="btn btn-secondary btn-sm" style={{height:36, width:44, padding:0}}><Icon name="trash" size={16}/></button>
+        <button onClick={() => { window.__diag.enabled = false; setOpen(false); }} className="btn btn-secondary btn-sm" style={{height:36, width:44, padding:0}}><Icon name="close" size={16}/></button>
+      </div>
+      <div className="mono" style={{padding:'10px 16px',fontSize:11,color:'var(--text-secondary)',background:'#0A0A0A',
+                   borderBottom:'0.5px solid var(--separator)'}}>
+        tg={String(!!window.Telegram?.WebApp)} · initData.len={(tg?.initData||'').length} ·
+        platform={tg?.platform||'-'} · v={tg?.version||'-'}
+      </div>
+      <div className="mono" style={{flex:1,overflowY:'auto',padding:'8px 16px',background:'#000',fontSize:11}}>
+        {logs.length === 0 && <p style={{color:'var(--text-tertiary)',padding:12}}>пусто — действуй в приложении</p>}
+        {logs.map((l, i) => (
+          <div key={i} style={{display:'flex',gap:8,padding:'3px 0',borderBottom:'1px dashed rgba(255,255,255,0.05)'}}>
+            <span style={{color:'var(--text-tertiary)',flexShrink:0}}>{l.ts}</span>
+            <span style={{color:colors[l.level]||'#EBEBF5',flexShrink:0,width:38,fontWeight:600}}>{l.level}</span>
+            <span style={{color:'#EBEBF5',whiteSpace:'pre-wrap',wordBreak:'break-word'}}>{l.text}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Shared components ──────────────────────────────────── */
+
+function Spinner({ text }) {
+  return (
+    <div className="loader-center fade-in">
+      <div className="spinner"/>
+      {text && <p className="muted text-md">{text}</p>}
+    </div>
+  );
+}
+
+function Empty({ icon = 'sparkle', title, sub, action }) {
+  return (
+    <div className="empty fade-in">
+      <div className="empty-icon-wrap"><Icon name={icon} size={32} color="var(--text-secondary)"/></div>
+      <p className="empty-title">{title}</p>
+      <p className="empty-sub">{sub}</p>
+      {action && <div style={{marginTop:20}}>{action}</div>}
+    </div>
+  );
+}
+
+function Btn({ children, variant = 'primary', full = false, sm = false, icon, onClick, disabled, style, type = 'button' }) {
+  const cls = ['btn', `btn-${variant}`, full && 'btn-full', sm && 'btn-sm'].filter(Boolean).join(' ');
+  return (
+    <button type={type} className={cls} onClick={() => { haptic.light(); onClick?.(); }} disabled={disabled} style={style}>
+      {icon && <Icon name={icon} size={sm ? 16 : 20}/>}
+      {children}
+    </button>
+  );
+}
+
+function Pill({ children, color = 'orange', icon }) {
+  return (
+    <span className={`pill pill-${color}`}>
+      {icon && <Icon name={icon} size={12}/>}
+      {children}
+    </span>
+  );
+}
+
+function LimitBadge({ slot, label, icon = 'flag' }) {
+  if (!slot || slot.limit == null) return null;
+  const remaining = Math.max(0, slot.limit - slot.used);
+  const ratio = slot.used / slot.limit;
+  const tone =
+    ratio >= 1 ? 'red' :
+    ratio >= 0.66 ? 'orange' : 'green';
+  const color = { red: '#FF453A', orange: '#FF9F0A', green: '#30D158' }[tone];
+  return (
+    <div className="card-flat" style={{ padding: '10px 14px' }}>
+      <div className="row-spread" style={{ marginBottom: 8 }}>
+        <div className="row" style={{ gap: 8 }}>
+          <Icon name={icon} size={14} color={color}/>
+          <span className="text-sm" style={{ fontWeight: 600 }}>{label}</span>
+        </div>
+        <span className="tnum text-sm" style={{ color, fontWeight: 700 }}>
+          {slot.used}/{slot.limit}
+        </span>
+      </div>
+      <div style={{ height: 4, borderRadius: 4, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+        <div style={{ width: `${Math.min(100, ratio * 100)}%`, height: '100%', background: color,
+                      transition: 'width var(--t-norm)' }}/>
+      </div>
+    </div>
+  );
+}
+
+function Sheet({ open, onClose, title, children }) {
+  if (!open) return null;
+  return (
+    <div className="sheet-overlay" onClick={onClose}>
+      <div className="sheet" onClick={e => e.stopPropagation()}>
+        <div className="sheet-handle"/>
+        {title && <h3 style={{marginBottom:14, padding:'0 4px'}}>{title}</h3>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Activity rings (Apple Watch style) ─────────────────── */
+function ActivityRings({ rings }) {
+  // rings: [{ key, label, value, target, color }]
+  const radii = [48, 36, 24];
+  const cx = 58, cy = 58, sw = 10;
+  return (
+    <div className="activity-rings">
+      <svg className="rings-svg" viewBox="0 0 116 116">
+        {rings.map((ring, i) => {
+          const r = radii[i];
+          const C = 2 * Math.PI * r;
+          const pct = Math.min(1, (ring.value || 0) / (ring.target || 1));
+          const off = C * (1 - pct);
+          return (
+            <g key={ring.key}>
+              <circle className="ring-track" cx={cx} cy={cy} r={r} stroke={`${ring.color}33`}/>
+              <circle className="ring-fill" cx={cx} cy={cy} r={r}
+                      stroke={ring.color}
+                      strokeDasharray={C}
+                      style={{ '--circ': C, '--off': off, strokeDashoffset: off }}/>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="ring-info">
+        {rings.map(ring => (
+          <div key={ring.key} className="legend">
+            <span className="legend-dot" style={{ background: ring.color }}/>
+            <span className="muted">{ring.label}</span>
+            <span style={{ marginLeft: 'auto', fontWeight: 700 }} className="tnum">
+              {Math.round(ring.value)}<span className="muted-2 text-xs">/{ring.target}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Mini week bar chart ────────────────────────────────── */
+function WeekBars({ data, todayIdx }) {
+  // data: [{ label: 'Пн', value: 0..N }]
+  const max = Math.max(1, ...data.map(d => d.value));
+  return (
+    <div className="bars">
+      {data.map((d, i) => (
+        <div key={i} className="bar-wrap">
+          <div className={`bar ${d.value === 0 ? 'empty' : ''} ${i === todayIdx ? 'today' : ''}`}
+               style={{ height: `${Math.max(6, (d.value / max) * 88)}px` }}/>
+          <span className="bar-day">{d.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Helpers ────────────────────────────────────────────── */
+const fmtVol = v => v >= 1000 ? `${(v/1000).toFixed(1)}т` : `${Math.round(v)}кг`;
+const fmtDate = iso => new Date(iso).toLocaleDateString('ru', { day: 'numeric', month: 'short' });
+const fmtDateLong = iso => new Date(iso).toLocaleDateString('ru', { day: 'numeric', month: 'long' });
+const fmtDur = (start, end) => {
+  if (!end) return '—';
+  const s = Math.floor((new Date(end) - new Date(start)) / 60000);
+  return `${s} мин`;
+};
+const greetByHour = () => {
+  const h = new Date().getHours();
+  if (h < 6) return 'Доброй ночи';
+  if (h < 12) return 'Доброе утро';
+  if (h < 18) return 'Добрый день';
+  return 'Добрый вечер';
+};
+
+/* ─── HOME PAGE ──────────────────────────────────────────── */
+function HomePage({ user, setPage }) {
+  const [stats, setStats] = useState(null);
+  const [recent, setRecent] = useState([]);
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    Promise.all([api.getStats(), api.getRecentWorkouts(), api.getPlans()])
+      .then(([s, r, p]) => { setStats(s); setRecent(r); setPlans(p); })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const activePlan = plans.find(p => p.is_active) || plans[0];
+  const today = new Date();
+  const todayIdx = (today.getDay() + 6) % 7; // Пн=0
+  const dayLabels = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+
+  // Сборка barChart по последним 7 дням
+  const week = useMemo(() => {
+    const map = {};
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(today); d.setDate(today.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      map[key] = 0;
+    }
+    (recent || []).forEach(w => {
+      if (!w.finished_at) return;
+      const k = w.finished_at.slice(0, 10);
+      if (k in map) map[k] += w.total_volume_kg ? w.total_volume_kg / 1000 : 0.5;
+    });
+    const keys = Object.keys(map).sort();
+    return keys.map((k, i) => ({
+      label: dayLabels[(new Date(k).getDay() + 6) % 7],
+      value: map[k],
+    }));
+  }, [recent]);
+
+  // Apple Watch-style activity rings
+  const target = (user?.days_per_week || 3);
+  const move = (stats?.total_volume_kg || 0) / 1000;
+  const rings = [
+    { key: 'move',    label: 'Объём, т',   value: move,                    target: Math.max(1, Math.ceil(move + 1)), color: '#FF3B30' },
+    { key: 'workout', label: 'Тренировки', value: stats?.week_workouts || 0, target,                                  color: '#30D158' },
+    { key: 'sets',    label: 'Подходы',    value: stats?.total_sets || 0,    target: Math.max(50, (stats?.total_sets||0)+20), color: '#5AC8FA' },
+  ];
+
+  if (loading) return <HomeSkeleton/>;
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        {/* Greeting */}
+        <div className="row-spread" style={{ padding: '4px 4px 18px' }}>
+          <div>
+            <p className="muted text-md">{greetByHour()}</p>
+            <h1 style={{ marginTop: 2 }}>{user?.first_name?.split(' ')[0] || 'Атлет'}</h1>
+          </div>
+          <button onClick={() => setPage('profile')} className="touch-target"
+                  style={{ width:48, height:48, borderRadius:16, background:'var(--accent-grad)',
+                           color:'#fff', fontSize:18, fontWeight:700,
+                           boxShadow:'0 6px 18px rgba(255,59,48,0.32)' }}>
+            {user?.first_name?.[0] || '?'}
+          </button>
+        </div>
+
+        {/* Hero — active plan */}
+        {activePlan ? (
+          <div className="card-hero spring-in">
+            <div className="row-spread" style={{ marginBottom: 14 }}>
+              <Pill color="glass" icon="flame">Сегодня</Pill>
+              <Pill color="glass">{activePlan.days_count} дней</Pill>
+            </div>
+            <h2 style={{ marginBottom: 6 }}>{activePlan.title}</h2>
+            <p className="muted text-md" style={{ marginBottom: 18 }}>
+              Активный план тренировок · готов к нагрузке
+            </p>
+            <Btn full variant="primary" icon="play" onClick={() => setPage('workout')}>
+              Начать тренировку
+            </Btn>
+          </div>
+        ) : (
+          <div className="card-hero spring-in" style={{ textAlign: 'center' }}>
+            <Icon name="sparkle" size={40} color="#fff"/>
+            <h3 style={{ margin: '10px 0 6px' }}>Создай первый план</h3>
+            <p className="muted text-md" style={{ marginBottom: 18 }}>
+              AI составит персональную программу за 15 секунд
+            </p>
+            <Btn full variant="primary" icon="sparkle" onClick={() => setPage('plans')}>
+              Создать AI-план
+            </Btn>
+          </div>
+        )}
+
+        {/* Activity rings */}
+        <p className="section-title">Активность</p>
+        <div className="card-flat slide-up">
+          <ActivityRings rings={rings}/>
+        </div>
+
+        {/* Week chart */}
+        <p className="section-title">Эта неделя</p>
+        <div className="card-flat slide-up">
+          <div className="row-spread" style={{ marginBottom: 12 }}>
+            <span className="text-md" style={{ fontWeight: 600 }}>Объём по дням</span>
+            <span className="muted text-sm tnum">
+              {fmtVol(stats?.total_volume_kg || 0)} всего
+            </span>
+          </div>
+          <WeekBars data={week} todayIdx={todayIdx}/>
+        </div>
+
+        {/* Recent */}
+        {recent.length > 0 && (
+          <>
+            <p className="section-title">Последние тренировки</p>
+            <div className="grouped">
+              {recent.slice(0, 4).map((w, i) => (
+                <div key={w.id} className="grouped-row tappable" onClick={() => setPage('stats')}>
+                  <div style={{ width:36, height:36, borderRadius:10,
+                                background:'rgba(255, 107, 53, 0.16)',
+                                display:'flex',alignItems:'center',justifyContent:'center' }}>
+                    <Icon name="flame" size={18} color="var(--accent)"/>
+                  </div>
+                  <div className="gr-label" style={{ minWidth: 0 }}>
+                    <p className="ellipsis text-md" style={{ fontWeight: 600 }}>
+                      {w.day_name || w.plan_name || 'Тренировка'}
+                    </p>
+                    <p className="muted text-xs" style={{ marginTop: 2 }}>
+                      {fmtDate(w.finished_at)} · {w.sets_count} подх · {w.total_volume_kg ? fmtVol(w.total_volume_kg) : '—'}
+                    </p>
+                  </div>
+                  <Icon name="chevright" size={16} color="var(--text-tertiary)"/>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        <div className="spacer-md"/>
+      </div>
+    </div>
+  );
+}
+
+function HomeSkeleton() {
+  return (
+    <div className="page">
+      <div className="content">
+        <div className="row-spread" style={{ padding: '4px 4px 18px' }}>
+          <div style={{ flex: 1 }}>
+            <div className="skeleton" style={{ height: 14, width: 120, marginBottom: 8 }}/>
+            <div className="skeleton" style={{ height: 28, width: 200 }}/>
+          </div>
+          <div className="skeleton" style={{ width: 48, height: 48, borderRadius: 16 }}/>
+        </div>
+        <div className="skeleton" style={{ height: 200, marginBottom: 16, borderRadius: 24 }}/>
+        <div className="skeleton" style={{ height: 140, marginBottom: 12, borderRadius: 20 }}/>
+        <div className="skeleton" style={{ height: 160, borderRadius: 20 }}/>
+      </div>
+    </div>
+  );
+}
+
+/* ─── AI PLAN WIZARD ─────────────────────────────────────── */
+const GOALS = [
+  { k: 'lose_weight', icon: '🔥', label: 'Похудение',   sub: 'Жиросжигание' },
+  { k: 'gain_muscle', icon: '💪', label: 'Набор массы', sub: 'Гипертрофия' },
+  { k: 'strength',    icon: '🏋️', label: 'Сила',        sub: 'Силовые' },
+  { k: 'keep_fit',    icon: '⚡', label: 'Форма',        sub: 'Поддержание' },
+];
+const LEVELS = [
+  { k: 'beginner',     icon: '🌱', label: 'Новичок',     sub: '< 1 года' },
+  { k: 'intermediate', icon: '📈', label: 'Средний',     sub: '1–3 года' },
+  { k: 'advanced',     icon: '🔥', label: 'Продвинутый', sub: '3+ лет' },
+];
+const EQUIPMENT = [
+  { k: 'gym',        icon: '🏋️', label: 'Полный зал',     sub: 'Тренажёры' },
+  { k: 'home',       icon: '🏠', label: 'Гантели/турник', sub: 'Дома' },
+  { k: 'bodyweight', icon: '🤸', label: 'Своё тело',      sub: 'Без снаряжения' },
+];
+
+function AIPlanWizard({ onDone, onClose }) {
+  const [step, setStep] = useState(0); // 0-goal 1-level 2-days 3-equip 4-generating 5-preview 6-refine
+  const [form, setForm] = useState({ goal: '', level: '', days: 3, equipment: '' });
+  const [plan, setPlan] = useState(null);
+  const [refineText, setRefineText] = useState('');
+  const [refining, setRefining] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [genElapsed, setGenElapsed] = useState(0);
+
+  const generate = async (overrides = {}) => {
+    const payload = { ...form, ...overrides };
+    console.info('[wizard] generate() payload', payload);
+    setStep(4);
+    setError('');
+    setGenElapsed(0);
+    const t0 = Date.now();
+    const tick = setInterval(() => setGenElapsed(Math.round((Date.now() - t0) / 1000)), 250);
+    const watchdog = setTimeout(() => {
+      console.warn('[wizard] generate() runs > 60s — открываю диагностику');
+      window.__diag.open();
+    }, 60000);
+    try {
+      const res = await api.aiGenerate(payload);
+      console.info('[wizard] generate() ✓ plan_name=', res?.plan?.plan_name, 'days=', res?.plan?.days?.length);
+      setPlan(res.plan);
+      setStep(5);
+      haptic.success();
+    } catch (e) {
+      if (e.paywall) {
+        // paywall already shown via global event, no extra noise
+        setStep(3);
+      } else {
+        console.error('[wizard] generate() failed:', e.message);
+        setError(e.message || 'Не удалось сгенерировать план');
+        setStep(3);
+        haptic.error();
+        window.__diag.open();
+      }
+    } finally {
+      clearInterval(tick);
+      clearTimeout(watchdog);
+    }
+  };
+
+  const refine = async () => {
+    setRefining(true);
+    try {
+      const res = await api.aiRefine({ current_plan: plan, request: refineText });
+      setPlan(res.plan);
+      setRefineText('');
+      setStep(5);
+      haptic.success();
+    } catch (e) { if (!e.paywall) haptic.error(); }
+    finally { setRefining(false); }
+  };
+
+  const save = async () => {
+    setSaving(true);
+    try {
+      await api.confirmPlan({ plan_name: plan.plan_name, days: plan.days });
+      haptic.success();
+      onDone();
+    } catch (e) {
+      if (!e.paywall) haptic.error();
+      setSaving(false);
+    }
+  };
+
+  const pick = (field, val) => { setForm(f => ({ ...f, [field]: val })); haptic.select(); };
+
+  const Choice = ({ items, field, cols = 2, onPicked }) => (
+    <div className="choices" style={{ gridTemplateColumns: `repeat(${cols},1fr)` }}>
+      {items.map(({ k, icon, label, sub }) => (
+        <div key={k} className={`choice ${form[field] === k ? 'selected' : ''}`}
+             onClick={() => {
+               pick(field, k);
+               if (onPicked) setTimeout(() => onPicked(k), 220);
+               else setTimeout(() => setStep(s => s + 1), 220);
+             }}>
+          <div className="choice-icon">{icon}</div>
+          <div className="choice-label">{label}</div>
+          {sub && <div className="choice-sub">{sub}</div>}
+        </div>
+      ))}
+    </div>
+  );
+
+  if (step === 4) return (
+    <div style={{ padding: '40px 16px', textAlign: 'center' }} className="fade-in">
+      <div style={{ fontSize: 56, marginBottom: 16, animation: 'pulse 1.6s ease-in-out infinite' }}>🤖</div>
+      <h3 style={{ marginBottom: 6 }}>Генерирую план</h3>
+      <p className="muted text-md" style={{ marginBottom: 4 }}>Claude AI создаёт персональную программу</p>
+      <p className="muted-2 text-sm tnum" style={{ marginBottom: 20 }}>⏱ {genElapsed}s</p>
+      {genElapsed > 25 && (
+        <p className="muted-2 text-sm" style={{ maxWidth: 300, margin: '0 auto 16px' }}>
+          Запрос идёт дольше обычного. Если зависло — открой лог и пришли его.
+        </p>
+      )}
+      <Btn variant="secondary" sm icon="bug" onClick={() => window.__diag.open()}>Открыть лог</Btn>
+    </div>
+  );
+
+  if (step === 5 && plan) return (
+    <div className="fade-in">
+      <div className="row-spread" style={{ marginBottom: 14 }}>
+        <h3 className="ellipsis" style={{ flex: 1 }}>{plan.plan_name}</h3>
+        <Pill color="orange">{plan.days?.length} дней</Pill>
+      </div>
+      <div style={{ maxHeight: 320, overflowY: 'auto', margin: '0 -4px 16px', padding: '0 4px' }}>
+        {plan.days?.map((day, i) => (
+          <div key={i} className="card-flat" style={{ marginBottom: 10, padding: 14 }}>
+            <p style={{ fontWeight: 700, fontSize: 15, marginBottom: 10, color: 'var(--accent)' }}>
+              {day.day_name}
+            </p>
+            {day.exercises?.map((ex, j) => (
+              <div key={j} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                                    padding: '8px 0', borderBottom: j === day.exercises.length - 1 ? 'none' : '0.5px solid var(--separator)' }}>
+                <span className="text-md">{ex.name}</span>
+                <span className="muted text-sm tnum">{ex.sets}×{ex.reps}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <Btn full variant="success" icon="check" onClick={save} disabled={saving}>
+        {saving ? 'Сохраняем…' : 'Сохранить план'}
+      </Btn>
+      <div className="spacer-sm"/>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <Btn full variant="secondary" sm icon="edit" onClick={() => setStep(6)}>Уточнить</Btn>
+        <Btn variant="secondary" sm icon="refresh" onClick={() => generate()}>{''}</Btn>
+      </div>
+    </div>
+  );
+
+  if (step === 6) return (
+    <div className="fade-in">
+      <h3 style={{ marginBottom: 6 }}>Уточнение плана</h3>
+      <p className="muted text-md" style={{ marginBottom: 16 }}>
+        Опиши, что изменить: «добавь кардио», «убери день груди», «замени приседания».
+      </p>
+      <textarea className="input" rows={4} placeholder="Ваши пожелания…"
+                value={refineText} onChange={e => setRefineText(e.target.value)}
+                style={{ marginBottom: 14 }}/>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <Btn full variant="primary" icon="sparkle" onClick={refine} disabled={!refineText.trim() || refining}>
+          {refining ? 'Уточняем…' : 'Применить'}
+        </Btn>
+        <Btn variant="secondary" onClick={() => setStep(5)}>Назад</Btn>
+      </div>
+    </div>
+  );
+
+  // Steps 0-3: questionnaire
+  return (
+    <div className="fade-in">
+      <div className="step-dots">
+        {[0, 1, 2, 3].map(i => (
+          <div key={i} className={`step-dot ${i < step ? 'done' : i === step ? 'active' : ''}`}/>
+        ))}
+      </div>
+      {step === 0 && <>
+        <h3 style={{ marginBottom: 4 }}>Какова цель?</h3>
+        <p className="muted text-md" style={{ marginBottom: 8 }}>Выбери основное направление</p>
+        <Choice items={GOALS} field="goal"/>
+      </>}
+      {step === 1 && <>
+        <h3 style={{ marginBottom: 4 }}>Уровень подготовки</h3>
+        <p className="muted text-md" style={{ marginBottom: 8 }}>Как давно ты тренируешься?</p>
+        <Choice items={LEVELS} field="level" cols={3}/>
+      </>}
+      {step === 2 && <>
+        <h3 style={{ marginBottom: 16 }}>Дней в неделю</h3>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {[2, 3, 4, 5].map(d => (
+            <div key={d} className={`choice ${form.days === d ? 'selected' : ''}`}
+                 style={{ flex: 1, minWidth: 64, padding: '20px 0', alignItems: 'center' }}
+                 onClick={() => { pick('days', d); setTimeout(() => setStep(s => s + 1), 220); }}>
+              <span style={{ fontSize: 28, fontWeight: 700, lineHeight: 1 }} className="tnum">{d}</span>
+            </div>
+          ))}
+        </div>
+      </>}
+      {step === 3 && <>
+        <h3 style={{ marginBottom: 4 }}>Оборудование</h3>
+        <p className="muted text-md" style={{ marginBottom: 8 }}>Что доступно для тренировок?</p>
+        {error && (
+          <div className="card-flat" style={{ background: 'rgba(255,59,48,0.12)', padding: 12, marginBottom: 10 }}>
+            <p style={{ color: 'var(--accent-2)', fontSize: 13 }}>⚠️ {error}</p>
+          </div>
+        )}
+        <Choice items={EQUIPMENT} field="equipment" cols={1} onPicked={k => generate({ equipment: k })}/>
+        {form.equipment && (
+          <Btn full variant="primary" icon="sparkle" onClick={() => generate()} style={{ marginTop: 10 }}>
+            Сгенерировать план
+          </Btn>
+        )}
+      </>}
+    </div>
+  );
+}
+
+/* ─── PLAN EDITOR (manual create / edit) ─────────────────── */
+function PlanEditor({ existing, initialDraft, onCancel, onSaved }) {
+  const isEdit = !!(existing && existing.id);
+  const seed = existing || initialDraft;
+
+  const [title, setTitle] = useState(() => seed?.title || seed?.plan_name || '');
+  const [days, setDays] = useState(() => {
+    const src = seed?.days;
+    if (Array.isArray(src) && src.length) {
+      return src.map(d => ({
+        day_name: d.day_name || '',
+        exercises: (d.exercises || []).map(e => ({
+          name: e.exercise_name || e.name || '',
+          sets: e.sets ?? 3,
+          reps: e.reps ?? 10,
+        })),
+      }));
+    }
+    return [{ day_name: 'День 1', exercises: [{ name: '', sets: 3, reps: 10 }] }];
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const addDay = () => {
+    haptic.light();
+    setDays(d => [...d, { day_name: `День ${d.length + 1}`, exercises: [{ name: '', sets: 3, reps: 10 }] }]);
+  };
+  const removeDay = i => {
+    if (days.length <= 1) return;
+    haptic.warning();
+    setDays(d => d.filter((_, idx) => idx !== i));
+  };
+  const moveDay = (i, dir) => {
+    const j = i + dir;
+    if (j < 0 || j >= days.length) return;
+    haptic.select();
+    setDays(d => {
+      const copy = [...d];
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+      return copy;
+    });
+  };
+  const updateDay = (i, field, value) =>
+    setDays(d => d.map((row, idx) => idx === i ? { ...row, [field]: value } : row));
+
+  const addExercise = di => {
+    haptic.light();
+    setDays(d => d.map((row, idx) => idx === di
+      ? { ...row, exercises: [...row.exercises, { name: '', sets: 3, reps: 10 }] }
+      : row));
+  };
+  const removeExercise = (di, ei) => {
+    haptic.warning();
+    setDays(d => d.map((row, idx) => idx === di
+      ? { ...row, exercises: row.exercises.filter((_, i) => i !== ei) }
+      : row));
+  };
+  const updateExercise = (di, ei, field, value) =>
+    setDays(d => d.map((row, idx) => idx === di
+      ? { ...row, exercises: row.exercises.map((e, i) => i === ei ? { ...e, [field]: value } : e) }
+      : row));
+
+  const validate = () => {
+    if (!title.trim()) return 'Введи название плана';
+    for (let di = 0; di < days.length; di++) {
+      const day = days[di];
+      if (!(day.day_name || '').trim()) return `День ${di + 1}: укажи название`;
+      const exs = day.exercises || [];
+      if (!exs.length) return `${day.day_name}: добавь хотя бы 1 упражнение`;
+      for (let ei = 0; ei < exs.length; ei++) {
+        if (!(exs[ei].name || '').trim())
+          return `${day.day_name}, упражнение ${ei + 1}: введи название`;
+      }
+    }
+    return null;
+  };
+
+  const save = async () => {
+    const err = validate();
+    if (err) { setError(err); haptic.error(); return; }
+    setError(''); setSaving(true);
+    try {
+      const payload = {
+        plan_name: title.trim(),
+        days: days.map(d => ({
+          day_name: d.day_name.trim(),
+          exercises: d.exercises.map(e => ({
+            name: (e.name || '').trim(),
+            sets: parseInt(e.sets) || 3,
+            reps: parseInt(e.reps) || 10,
+          })),
+        })),
+      };
+      if (isEdit) await api.updatePlan(existing.id, payload);
+      else await api.confirmPlan(payload);
+      haptic.success();
+      onSaved();
+    } catch (e) {
+      if (e.paywall) {
+        setSaving(false);
+        return;
+      }
+      setError(e.message || 'Не удалось сохранить');
+      haptic.error();
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <div className="row" style={{ marginBottom: 16, padding: '4px 0' }}>
+          <button className="touch-target" onClick={onCancel} style={{ color: 'var(--accent)' }}>
+            <Icon name="back" size={22}/>
+          </button>
+          <h2 style={{ flex: 1 }}>{isEdit ? 'Редактирование' : 'Новый план'}</h2>
+        </div>
+
+        <div className="card" style={{ marginBottom: 14 }}>
+          <p className="muted text-sm" style={{ marginBottom: 8, fontWeight: 500 }}>Название плана</p>
+          <input className="input" placeholder="Например: Силовая 4-дневная"
+                 value={title} onChange={e => setTitle(e.target.value)}/>
+        </div>
+
+        {days.map((d, di) => (
+          <div key={di} className="card" style={{ marginBottom: 12 }}>
+            <div className="row" style={{ marginBottom: 12, gap: 8 }}>
+              <div style={{ width: 32, height: 32, borderRadius: 10, background: 'var(--accent-grad)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            fontSize: 14, fontWeight: 700, color: '#fff', flexShrink: 0 }} className="tnum">
+                {di + 1}
+              </div>
+              <input className="input" style={{ flex: 1, fontWeight: 600, height: 44 }}
+                     placeholder={`День ${di + 1}`} value={d.day_name}
+                     onChange={e => updateDay(di, 'day_name', e.target.value)}/>
+              <button className="touch-target" disabled={di === 0}
+                      onClick={() => moveDay(di, -1)}
+                      style={{ color: di === 0 ? 'var(--text-tertiary)' : 'var(--text-secondary)', opacity: di === 0 ? 0.4 : 1 }}>
+                <span style={{ display: 'inline-flex', transform: 'rotate(180deg)' }}>
+                  <Icon name="chevdown" size={18}/>
+                </span>
+              </button>
+              <button className="touch-target" disabled={di === days.length - 1}
+                      onClick={() => moveDay(di, 1)}
+                      style={{ color: di === days.length - 1 ? 'var(--text-tertiary)' : 'var(--text-secondary)', opacity: di === days.length - 1 ? 0.4 : 1 }}>
+                <Icon name="chevdown" size={18}/>
+              </button>
+              {days.length > 1 && (
+                <button className="touch-target" onClick={() => removeDay(di)} style={{ color: 'var(--accent-2)' }}>
+                  <Icon name="trash" size={18}/>
+                </button>
+              )}
+            </div>
+
+            {d.exercises.map((ex, ei) => (
+              <div key={ei} className="row" style={{ gap: 6, marginBottom: 8 }}>
+                <input className="input" style={{ flex: 1, height: 44, padding: '0 12px', fontSize: 15 }}
+                       placeholder="Упражнение" value={ex.name}
+                       onChange={e => updateExercise(di, ei, 'name', e.target.value)}/>
+                <input className="input tnum" style={{ width: 52, height: 44, textAlign: 'center', padding: 0, fontSize: 15 }}
+                       inputMode="numeric" placeholder="3" value={ex.sets}
+                       onChange={e => updateExercise(di, ei, 'sets', e.target.value.replace(/\D/g, ''))}/>
+                <span className="muted text-sm" style={{ alignSelf: 'center' }}>×</span>
+                <input className="input tnum" style={{ width: 52, height: 44, textAlign: 'center', padding: 0, fontSize: 15 }}
+                       inputMode="numeric" placeholder="10" value={ex.reps}
+                       onChange={e => updateExercise(di, ei, 'reps', e.target.value.replace(/\D/g, ''))}/>
+                <button className="touch-target" onClick={() => removeExercise(di, ei)}
+                        style={{ color: 'var(--text-tertiary)', width: 36, height: 44 }}>
+                  <Icon name="close" size={16}/>
+                </button>
+              </div>
+            ))}
+            <Btn full variant="secondary" sm icon="plus" onClick={() => addExercise(di)}>
+              Упражнение
+            </Btn>
+          </div>
+        ))}
+
+        <Btn full variant="secondary" icon="plus" onClick={addDay} style={{ marginBottom: 18 }}>
+          Добавить день
+        </Btn>
+
+        {error && (
+          <div className="card-flat" style={{ background: 'rgba(255,59,48,0.12)', padding: 12, marginBottom: 12 }}>
+            <p style={{ color: 'var(--accent-2)', fontSize: 13 }}>{error}</p>
+          </div>
+        )}
+
+        <Btn full variant="success" icon="check" onClick={save} disabled={saving}>
+          {saving ? 'Сохраняем…' : isEdit ? 'Сохранить изменения' : 'Создать план'}
+        </Btn>
+        <div className="spacer-sm"/>
+        <Btn full variant="secondary" onClick={onCancel}>Отмена</Btn>
+      </div>
+    </div>
+  );
+}
+
+/* ─── PLANS PAGE ─────────────────────────────────────────── */
+function PlansPage() {
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showWizard, setShowWizard] = useState(false);
+  const [viewPlan, setViewPlan] = useState(null);
+  const [editorPlan, setEditorPlan] = useState(null);
+  const [creating, setCreating] = useState(false);
+  const { limits, reload: reloadLimits } = useLimits();
+
+  const load = () => { setLoading(true); api.getPlans().then(setPlans).finally(() => setLoading(false)); reloadLimits(); };
+  useEffect(() => { load(); }, []);
+
+  const deletePlan = async id => {
+    if (!window.confirm('Удалить план?')) return;
+    haptic.warning();
+    await api.deletePlan(id);
+    haptic.success();
+    load();
+  };
+
+  const activatePlan = async (id, e) => {
+    e?.stopPropagation();
+    haptic.medium();
+    try {
+      await api.activatePlan(id);
+      haptic.success();
+      load();
+    } catch (err) { haptic.error(); }
+  };
+
+  if (creating) return (
+    <PlanEditor
+      onCancel={() => setCreating(false)}
+      onSaved={() => { setCreating(false); load(); }}/>
+  );
+
+  if (editorPlan) return (
+    <PlanEditor
+      existing={editorPlan}
+      onCancel={() => setEditorPlan(null)}
+      onSaved={() => { setEditorPlan(null); setViewPlan(null); load(); }}/>
+  );
+
+  const isPro = limits?.is_pro;
+  const planSlot = limits?.plans;
+  const aiSlot = limits?.ai_today;
+
+  if (showWizard) return (
+    <div className="page fade-in">
+      <div className="content">
+        <div className="row" style={{ marginBottom: 16, padding: '4px 0' }}>
+          <button className="touch-target" onClick={() => setShowWizard(false)}
+                  style={{ color: 'var(--accent)' }}>
+            <Icon name="back" size={22}/>
+          </button>
+          <h2>AI-генератор</h2>
+        </div>
+        <AIPlanWizard onDone={() => { setShowWizard(false); load(); }} onClose={() => setShowWizard(false)}/>
+      </div>
+    </div>
+  );
+
+  if (viewPlan) return (
+    <div className="page fade-in">
+      <div className="content">
+        <div className="row" style={{ marginBottom: 16, padding: '4px 0', gap: 8 }}>
+          <button className="touch-target" onClick={() => setViewPlan(null)}
+                  style={{ color: 'var(--accent)' }}>
+            <Icon name="back" size={22}/>
+          </button>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h3 className="ellipsis">{viewPlan.title}</h3>
+            <p className="muted text-sm">{viewPlan.days_count} тренировочных дней</p>
+          </div>
+          {viewPlan.is_active && <Pill color="green" icon="check">Активный</Pill>}
+          <button className="touch-target" onClick={() => setEditorPlan(viewPlan)}
+                  style={{ color: 'var(--accent)' }}>
+            <Icon name="edit" size={20}/>
+          </button>
+        </div>
+
+        {!viewPlan.is_active && (
+          <Btn full variant="secondary" icon="check" sm
+               onClick={() => activatePlan(viewPlan.id)} style={{ marginBottom: 14 }}>
+            Сделать активным
+          </Btn>
+        )}
+
+        {viewPlan.days?.map((day, i) => (
+          <div key={day.id} className="card slide-up" style={{ animationDelay: `${i * 0.04}s` }}>
+            <div className="row" style={{ marginBottom: 14 }}>
+              <div style={{ width: 32, height: 32, borderRadius: 10, background: 'var(--accent-grad)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            fontSize: 14, fontWeight: 700, color: '#fff' }} className="tnum">{i + 1}</div>
+              <p style={{ fontWeight: 700, fontSize: 17 }}>{day.day_name}</p>
+            </div>
+            {(day.exercises || []).map((ex, j) => (
+              <div key={j} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                                    padding: '10px 0', borderBottom: j === day.exercises.length - 1 ? 'none' : '0.5px solid var(--separator)' }}>
+                <span className="text-md">{ex.exercise_name || ex.name}</span>
+                <span className="muted text-sm tnum">{ex.sets}×{ex.reps}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+
+        <div className="spacer-sm"/>
+        <Btn full variant="secondary" icon="edit" onClick={() => setEditorPlan(viewPlan)}>
+          Редактировать план
+        </Btn>
+      </div>
+    </div>
+  );
+
+  if (loading) return <Spinner text="Загружаем планы…"/>;
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <div className="row-spread" style={{ padding: '4px 4px 18px' }}>
+          <div>
+            <h1>Планы</h1>
+            <p className="muted text-md" style={{ marginTop: 4 }}>{plans.length} {plans.length === 1 ? 'план' : 'планов'}</p>
+          </div>
+          <Pill color={isPro ? 'orange' : 'blue'} icon={isPro ? 'crown' : 'bolt'}>
+            {isPro ? 'PRO' : 'FREE'}
+          </Pill>
+        </div>
+
+        {!isPro && (planSlot || aiSlot) && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
+            {planSlot && <LimitBadge slot={planSlot} label="Планы" icon="clipboard"/>}
+            {aiSlot && <LimitBadge slot={aiSlot} label="AI-запросов сегодня" icon="sparkle"/>}
+          </div>
+        )}
+
+        <div style={{ display: 'flex', gap: 8, marginBottom: 18 }}>
+          <Btn full variant="primary" icon="sparkle" onClick={() => setShowWizard(true)}>
+            AI-план
+          </Btn>
+          <Btn full variant="secondary" icon="edit" onClick={() => setCreating(true)}>
+            Вручную
+          </Btn>
+        </div>
+
+        {plans.length === 0 ? (
+          <Empty icon="clipboard"
+                 title="Нет планов"
+                 sub="Создай первый план — через AI или вручную, как удобнее"/>
+        ) : (
+          <div className="grouped">
+            {plans.map((plan, i) => (
+              <div key={plan.id} className="grouped-row tappable" onClick={() => setViewPlan(plan)}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--accent-grad)',
+                              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                              boxShadow: '0 4px 12px rgba(255,59,48,0.32)' }}>
+                  <Icon name="dumbbell" size={20} color="#fff"/>
+                </div>
+                <div className="gr-label" style={{ minWidth: 0 }}>
+                  <div className="row" style={{ gap: 8, marginBottom: 2 }}>
+                    {plan.is_active && <Pill color="green">Активный</Pill>}
+                    <p className="ellipsis text-md" style={{ fontWeight: 600 }}>{plan.title}</p>
+                  </div>
+                  <p className="muted text-xs">
+                    {plan.days_count} дней · {fmtDateLong(plan.created_at)}
+                  </p>
+                </div>
+                <button className="touch-target" onClick={e => { e.stopPropagation(); setEditorPlan(plan); }}
+                        style={{ color: 'var(--text-secondary)' }}>
+                  <Icon name="edit" size={18}/>
+                </button>
+                <button className="touch-target" onClick={e => { e.stopPropagation(); deletePlan(plan.id); }}
+                        style={{ color: 'var(--accent-2)' }}>
+                  <Icon name="trash" size={18}/>
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ─── ACTIVE WORKOUT ─────────────────────────────────────── */
+function ActiveWorkout({ workoutId, dayName, exercises, onComplete }) {
+  const [exIdx, setExIdx] = useState(() => {
+    try {
+      const s = localStorage.getItem(_WK_IDX_KEY(workoutId));
+      return s !== null ? JSON.parse(s) : 0;
+    } catch { return 0; }
+  });
+  const [sets, setSets] = useState(() => {
+    try {
+      const s = localStorage.getItem(_WK_SETS_KEY(workoutId));
+      if (s) return JSON.parse(s);
+    } catch {}
+    const s = {};
+    exercises.forEach(ex => {
+      const n = ex.sets || 3;
+      s[ex.exercise_name || ex.name] = Array.from({ length: n }, (_, i) =>
+        ({ num: i + 1, weight: '', reps: String(ex.reps || 10), done: false }));
+    });
+    return s;
+  });
+  const [completing, setCompleting] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const startRef = useRef(Date.now());
+
+  useEffect(() => {
+    const key = _WK_START_KEY(workoutId);
+    const saved = localStorage.getItem(key);
+    if (saved) {
+      startRef.current = parseInt(saved, 10);
+    } else {
+      try { localStorage.setItem(key, String(startRef.current)); } catch {}
+    }
+    setElapsed(Math.floor((Date.now() - startRef.current) / 1000));
+    const t = setInterval(() => setElapsed(Math.floor((Date.now() - startRef.current) / 1000)), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    try { localStorage.setItem(_WK_SETS_KEY(workoutId), JSON.stringify(sets)); } catch {}
+  }, [sets]);
+
+  useEffect(() => {
+    try { localStorage.setItem(_WK_IDX_KEY(workoutId), JSON.stringify(exIdx)); } catch {}
+  }, [exIdx]);
+
+  const formatTime = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+  const ex = exercises[exIdx];
+  const exName = ex?.exercise_name || ex?.name || '';
+  const exSets = sets[exName] || [];
+
+  const updateSet = (idx, field, val) => {
+    setSets(s => ({ ...s, [exName]: s[exName].map((row, i) => i === idx ? { ...row, [field]: val } : row) }));
+  };
+  const toggleDone = idx => { haptic.medium(); updateSet(idx, 'done', !exSets[idx].done); };
+  const addSet = () => {
+    haptic.light();
+    setSets(s => ({ ...s, [exName]: [...s[exName], { num: s[exName].length + 1, weight: '', reps: '10', done: false }] }));
+  };
+  const removeSet = () => {
+    if (exSets.length <= 1) return;
+    haptic.warning();
+    setSets(s => ({ ...s, [exName]: s[exName].slice(0, -1) }));
+  };
+
+  const doneSets = exSets.filter(s => s.done).length;
+  const totalSets = exSets.length;
+  const progress = totalSets ? doneSets / totalSets : 0;
+
+  const complete = async () => {
+    setCompleting(true);
+    const allSets = [];
+    exercises.forEach((ex, ei) => {
+      const n = ex.exercise_name || ex.name;
+      (sets[n] || []).forEach((s, si) => {
+        allSets.push({
+          exercise_id: ex.exercise_id || 0,
+          set_number: ei * 10 + si + 1,
+          weight_kg: parseFloat(s.weight) || null,
+          reps: parseInt(s.reps) || null,
+          is_completed: s.done,
+        });
+      });
+    });
+    try {
+      await api.updateSets(workoutId, allSets);
+      const res = await api.completeWorkout(workoutId);
+      try {
+        localStorage.removeItem(_WK_SETS_KEY(workoutId));
+        localStorage.removeItem(_WK_IDX_KEY(workoutId));
+        localStorage.removeItem(_WK_START_KEY(workoutId));
+      } catch {}
+      haptic.success();
+      onComplete(res);
+    } catch (e) { haptic.error(); setCompleting(false); }
+  };
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        {/* Header */}
+        <div className="row-spread" style={{ padding: '4px 4px 14px' }}>
+          <div>
+            <p className="muted text-sm">{dayName}</p>
+            <p className="tnum" style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.5px' }}>
+              {formatTime(elapsed)}
+            </p>
+          </div>
+          <Pill color="orange" icon="flame">
+            {exIdx + 1}/{exercises.length}
+          </Pill>
+        </div>
+
+        <div className="progress" style={{ marginBottom: 16 }}>
+          <div className="progress-fill" style={{ width: `${(exIdx / exercises.length) * 100}%` }}/>
+        </div>
+
+        {/* Exercise nav chips */}
+        <div className="chips" style={{ marginBottom: 14 }}>
+          {exercises.map((e, i) => {
+            const n = e.exercise_name || e.name;
+            const has = (sets[n] || []).some(s => s.done);
+            const cls = i === exIdx ? 'chip active' : has ? 'chip' : 'chip';
+            const style = has && i !== exIdx ? { background: 'rgba(48,209,88,0.16)', color: 'var(--green)' } : undefined;
+            return (
+              <div key={i} className={cls} style={style} onClick={() => { haptic.select(); setExIdx(i); }}>
+                {n.split(' ')[0]}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Exercise card */}
+        <div className="card spring-in" style={{ marginBottom: 14 }}>
+          <div className="row-spread" style={{ marginBottom: 12 }}>
+            <h3 className="ellipsis" style={{ flex: 1 }}>{exName}</h3>
+            <Pill color={doneSets === totalSets ? 'green' : 'orange'}>
+              {doneSets}/{totalSets}
+            </Pill>
+          </div>
+          <div className="progress" style={{ marginBottom: 14 }}>
+            <div className="progress-fill" style={{ width: `${progress * 100}%` }}/>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '28px 1fr auto 1fr 40px', gap: 8, padding: '4px 0', marginBottom: 4 }}>
+            <span className="text-xs muted-2" style={{ textAlign: 'center' }}>№</span>
+            <span className="text-xs muted-2" style={{ textAlign: 'center' }}>Вес, кг</span>
+            <span/>
+            <span className="text-xs muted-2" style={{ textAlign: 'center' }}>Повт</span>
+            <span/>
+          </div>
+          {exSets.map((s, i) => (
+            <div key={i} className="set-row">
+              <span className="set-num tnum">{s.num}</span>
+              <input className="set-input tnum" type="number" inputMode="decimal" placeholder="—"
+                     value={s.weight} onChange={e => updateSet(i, 'weight', e.target.value)}/>
+              <span className="set-sep">×</span>
+              <input className="set-input tnum" type="number" inputMode="numeric" placeholder="10"
+                     value={s.reps} onChange={e => updateSet(i, 'reps', e.target.value)}/>
+              <div className={`set-check ${s.done ? 'done' : ''}`} onClick={() => toggleDone(i)}>
+                {s.done && <Icon name="check" size={18}/>}
+              </div>
+            </div>
+          ))}
+
+          <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+            <Btn full variant="secondary" sm icon="plus" onClick={addSet}>Подход</Btn>
+            {exSets.length > 1 && (
+              <Btn variant="danger" sm onClick={removeSet} style={{ width: 56 }}>−</Btn>
+            )}
+          </div>
+        </div>
+
+        <Btn full variant="success" icon="flag" onClick={complete} disabled={completing}>
+          {completing ? 'Сохраняем…' : 'Завершить тренировку'}
+        </Btn>
+      </div>
+    </div>
+  );
+}
+
+/* ─── WORKOUT PAGE ───────────────────────────────────────── */
+function WorkoutPage() {
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [activeWorkout, setActiveWorkout] = useState(() => {
+    try {
+      const s = localStorage.getItem(_WK_SESSION_KEY);
+      return s ? JSON.parse(s) : null;
+    } catch { return null; }
+  });
+  const [result, setResult] = useState(null);
+  const { limits, reload: reloadLimits } = useLimits();
+
+  useEffect(() => { api.getPlans().then(setPlans).finally(() => setLoading(false)); }, []);
+
+  const start = async dayId => {
+    try {
+      const res = await api.startWorkout(dayId);
+      haptic.success();
+      try { localStorage.setItem(_WK_SESSION_KEY, JSON.stringify(res)); } catch {}
+      setActiveWorkout(res);
+      reloadLimits();
+    } catch (e) {
+      if (!e.paywall) { haptic.error(); alert(e.message); }
+    }
+  };
+
+  const onComplete = res => {
+    try { localStorage.removeItem(_WK_SESSION_KEY); } catch {}
+    setResult(res); setActiveWorkout(null); setSelectedPlan(null);
+    reloadLimits();
+  };
+
+  if (result) return (
+    <div className="page fade-in">
+      <div className="content" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center',
+                                         justifyContent: 'center', minHeight: '70vh', textAlign: 'center' }}>
+        <div className="spring-in" style={{ width: 96, height: 96, borderRadius: 32, background: 'var(--green-grad)',
+                                              display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20,
+                                              boxShadow: '0 16px 48px rgba(48,209,88,0.32)' }}>
+          <Icon name="check" size={48} color="#fff" strokeWidth={3}/>
+        </div>
+        <h1 className="gradient-text">Готово!</h1>
+        <p className="muted text-md" style={{ margin: '6px 0 28px' }}>
+          Отличная работа — продолжай в том же духе
+        </p>
+        <div className="stat-grid" style={{ width: '100%', maxWidth: 320 }}>
+          <div className="stat-tile">
+            <span className="label">Подходов</span>
+            <span className="val" style={{ color: 'var(--green)' }}>{result.sets_done}</span>
+          </div>
+          <div className="stat-tile">
+            <span className="label">Объём</span>
+            <span className="val" style={{ color: 'var(--accent)' }}>
+              {result.total_volume_kg ? fmtVol(result.total_volume_kg) : '—'}
+            </span>
+          </div>
+        </div>
+        <div style={{ height: 24 }}/>
+        <Btn full variant="primary" onClick={() => setResult(null)} style={{ maxWidth: 320 }}>
+          Продолжить
+        </Btn>
+      </div>
+    </div>
+  );
+
+  if (activeWorkout) return (
+    <ActiveWorkout
+      workoutId={activeWorkout.workout_id}
+      dayName={activeWorkout.day_name}
+      exercises={activeWorkout.exercises}
+      onComplete={onComplete}
+    />
+  );
+
+  if (loading) return <Spinner text="Загружаем планы…"/>;
+
+  if (selectedPlan) return (
+    <div className="page fade-in">
+      <div className="content">
+        <div className="row" style={{ marginBottom: 16, padding: '4px 0' }}>
+          <button className="touch-target" onClick={() => setSelectedPlan(null)}
+                  style={{ color: 'var(--accent)' }}>
+            <Icon name="back" size={22}/>
+          </button>
+          <h3 className="ellipsis">{selectedPlan.title}</h3>
+        </div>
+        <p className="section-title">Выбери тренировку</p>
+        {selectedPlan.days?.map((day, i) => (
+          <div key={day.id} className="card slide-up" style={{ animationDelay: `${i * 0.04}s` }}>
+            <div className="row" style={{ marginBottom: 12 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--accent-grad)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            fontSize: 16, fontWeight: 700, color: '#fff' }} className="tnum">{i + 1}</div>
+              <div style={{ flex: 1 }}>
+                <p style={{ fontWeight: 600, fontSize: 16 }}>{day.day_name}</p>
+                <p className="muted text-sm" style={{ marginTop: 2 }}>
+                  {day.exercises?.length || 0} упражнений
+                </p>
+              </div>
+            </div>
+            <div style={{ marginBottom: 14 }}>
+              {(day.exercises || []).slice(0, 3).map((ex, j) => (
+                <p key={j} className="muted text-sm" style={{ marginBottom: 3 }}>
+                  · {ex.exercise_name || ex.name} — {ex.sets}×{ex.reps}
+                </p>
+              ))}
+              {(day.exercises || []).length > 3 && (
+                <p className="muted-2 text-sm">
+                  …ещё {day.exercises.length - 3}
+                </p>
+              )}
+            </div>
+            <Btn full variant="primary" icon="play" onClick={() => start(day.id)}>Начать</Btn>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <div style={{ padding: '4px 4px 18px' }}>
+          <h1>Тренировка</h1>
+          <p className="muted text-md" style={{ marginTop: 4 }}>Выбери план, чтобы начать</p>
+        </div>
+        {plans.length === 0 ? (
+          <Empty icon="clipboard" title="Нет планов"
+                 sub="Создай план тренировок на вкладке Планы"/>
+        ) : (
+          <div className="grouped">
+            {plans.map((plan, i) => (
+              <div key={plan.id} className="grouped-row tappable" onClick={() => { haptic.select(); setSelectedPlan(plan); }}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: 'var(--accent-grad)',
+                              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                              boxShadow: '0 4px 12px rgba(255,59,48,0.32)' }}>
+                  <Icon name="dumbbell" size={20} color="#fff"/>
+                </div>
+                <div className="gr-label" style={{ minWidth: 0 }}>
+                  <div className="row" style={{ gap: 8, marginBottom: 2 }}>
+                    {plan.is_active && <Pill color="green">Активный</Pill>}
+                    <p className="ellipsis text-md" style={{ fontWeight: 600 }}>{plan.title}</p>
+                  </div>
+                  <p className="muted text-xs">{plan.days_count} тренировочных дней</p>
+                </div>
+                <Icon name="chevright" size={18} color="var(--text-tertiary)"/>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ─── STATS PAGE ─────────────────────────────────────────── */
+function StatsPage() {
+  const [stats, setStats] = useState(null);
+  const [recent, setRecent] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    Promise.all([api.getStats(), api.getRecentWorkouts()])
+      .then(([s, r]) => { setStats(s); setRecent(r); })
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <Spinner text="Загружаем статистику…"/>;
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <div style={{ padding: '4px 4px 18px' }}>
+          <h1>Статистика</h1>
+          <p className="muted text-md" style={{ marginTop: 4 }}>Твой прогресс за всё время</p>
+        </div>
+
+        {stats && (
+          <>
+            <div className="stat-grid">
+              <div className="stat-tile spring-in">
+                <span className="label">Тренировок</span>
+                <span className="val" style={{ color: 'var(--accent)' }}>{stats.total_workouts}</span>
+              </div>
+              <div className="stat-tile spring-in" style={{ animationDelay: '.04s' }}>
+                <span className="label">За неделю</span>
+                <span className="val" style={{ color: 'var(--green)' }}>{stats.week_workouts}</span>
+              </div>
+            </div>
+            <div className="stat-grid">
+              <div className="stat-tile spring-in" style={{ animationDelay: '.08s' }}>
+                <span className="label">Объём</span>
+                <span className="val" style={{ color: 'var(--blue)', fontSize: 24 }}>
+                  {fmtVol(stats.total_volume_kg || 0)}
+                </span>
+              </div>
+              <div className="stat-tile spring-in" style={{ animationDelay: '.12s' }}>
+                <span className="label">Подходов</span>
+                <span className="val" style={{ color: 'var(--purple)' }}>{stats.total_sets}</span>
+              </div>
+            </div>
+          </>
+        )}
+
+        <p className="section-title">История</p>
+        {recent.length === 0 ? (
+          <Empty icon="stats" title="Нет данных"
+                 sub="Заверши первую тренировку — здесь появится история"/>
+        ) : (
+          <div className="grouped">
+            {recent.map((w, i) => (
+              <div key={w.id} className="grouped-row">
+                <div style={{ width: 40, height: 40, borderRadius: 12,
+                              background: 'rgba(255,107,53,0.16)',
+                              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon name="flame" size={18} color="var(--accent)"/>
+                </div>
+                <div className="gr-label" style={{ minWidth: 0 }}>
+                  <p className="ellipsis text-md" style={{ fontWeight: 600 }}>
+                    {w.day_name || w.plan_name || 'Тренировка'}
+                  </p>
+                  <p className="muted text-xs" style={{ marginTop: 2 }}>
+                    {fmtDate(w.finished_at)} · {w.sets_count} подх · {fmtDur(w.started_at, w.finished_at)}
+                  </p>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <p className="tnum" style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                    {w.total_volume_kg ? fmtVol(w.total_volume_kg) : '—'}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ─── NUTRITION ──────────────────────────────────────────── */
+const ACTIVITY_LABELS = {
+  sedentary:   'Сидячий',
+  light:       'Лёгкий',
+  moderate:    'Средний',
+  active:      'Активный',
+  very_active: 'Очень активный',
+};
+const NUTR_GOAL_LABELS = {
+  lose:     '🔥 Похудение',
+  maintain: '⚖️ Поддержание',
+  gain:     '💪 Набор массы',
+};
+const SEX_LABELS = { male: 'Мужской', female: 'Женский' };
+
+const MACRO_COLORS = { protein: '#0A84FF', fat: '#FF9F0A', carbs: '#BF5AF2', kcal: '#FF6B35' };
+
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+function shiftISO(iso, days) {
+  const d = new Date(iso); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10);
+}
+function fmtDateShort(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const today = todayISO();
+  const yesterday = shiftISO(today, -1);
+  if (iso === today) return 'Сегодня';
+  if (iso === yesterday) return 'Вчера';
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', weekday: 'short' });
+}
+
+function MacroBar({ used, total, color }) {
+  const pct = total > 0 ? Math.min(100, (used / total) * 100) : 0;
+  return (
+    <div className="macro-bar">
+      <div style={{ width: `${pct}%`, background: color }}/>
+    </div>
+  );
+}
+
+function MacroSummary({ totals, targets }) {
+  const t = targets || {};
+  const items = [
+    { key: 'kcal',    label: 'ккал', used: totals.calories,  target: t.target_calories || 0,  color: MACRO_COLORS.kcal },
+    { key: 'protein', label: 'Б, г', used: totals.protein_g, target: t.target_protein_g || 0, color: MACRO_COLORS.protein },
+    { key: 'fat',     label: 'Ж, г', used: totals.fat_g,     target: t.target_fat_g || 0,     color: MACRO_COLORS.fat },
+    { key: 'carbs',   label: 'У, г', used: totals.carbs_g,   target: t.target_carbs_g || 0,   color: MACRO_COLORS.carbs },
+  ];
+  return (
+    <div className="card-flat" style={{ padding: 16 }}>
+      <div className="row-spread" style={{ marginBottom: 14 }}>
+        <div>
+          <p className="muted text-sm">Калории</p>
+          <p style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.5px' }} className="tnum">
+            {Math.round(totals.calories || 0)}
+            {t.target_calories ? <span className="muted text-md" style={{ fontWeight: 500 }}> / {t.target_calories}</span> : null}
+          </p>
+        </div>
+        {t.target_calories ? (
+          <div style={{ textAlign: 'right' }}>
+            <p className="muted text-sm">Осталось</p>
+            <p className="tnum" style={{ fontSize: 22, fontWeight: 700, color: 'var(--accent)' }}>
+              {Math.max(0, t.target_calories - Math.round(totals.calories || 0))}
+            </p>
+          </div>
+        ) : null}
+      </div>
+      <MacroBar used={totals.calories} total={t.target_calories || 1} color={MACRO_COLORS.kcal}/>
+
+      <div className="macro-grid">
+        {items.slice(1).map(m => (
+          <div key={m.key} className="macro-tile">
+            <p className="label" style={{ color: m.color }}>{m.label}</p>
+            <p className="val tnum">{Math.round(m.used)}</p>
+            <p className="sub">/ {m.target || '—'}</p>
+            <div className="macro-bar" style={{ marginTop: 6, height: 4 }}>
+              <div style={{ width: `${m.target ? Math.min(100, (m.used / m.target) * 100) : 0}%`, background: m.color }}/>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DateStepper({ value, onChange }) {
+  return (
+    <div className="row-spread card-flat" style={{ padding: '8px 12px', marginBottom: 14 }}>
+      <button className="touch-target" onClick={() => onChange(shiftISO(value, -1))}
+              style={{ color: 'var(--accent)' }}>
+        <Icon name="chevleft" size={20}/>
+      </button>
+      <div style={{ textAlign: 'center', flex: 1 }}>
+        <p style={{ fontWeight: 700 }}>{fmtDateShort(value)}</p>
+        <p className="muted text-xs">{value}</p>
+      </div>
+      <button className="touch-target" disabled={value >= todayISO()}
+              onClick={() => onChange(shiftISO(value, 1))}
+              style={{ color: value >= todayISO() ? 'var(--text-tertiary)' : 'var(--accent)' }}>
+        <Icon name="chevright" size={20}/>
+      </button>
+    </div>
+  );
+}
+
+function NutritionLog({ profile, onNeedProfile, openMealEditor, onJumpToCalc }) {
+  const [date, setDate] = useState(todayISO());
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [adding, setAdding] = useState(null);  // { meal_name } when quick-adding to meal
+  const [showQuick, setShowQuick] = useState(false);
+
+  const load = useCallback(() => {
+    setLoading(true);
+    api.nutritionGetLog(date).then(setData).finally(() => setLoading(false));
+  }, [date]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const remove = async id => {
+    haptic.warning();
+    await api.nutritionDelLog(id);
+    haptic.success();
+    load();
+  };
+
+  const logFromPlanMeal = async meal_index => {
+    if (!data?.active_plan) return;
+    haptic.medium();
+    try {
+      await api.nutritionLogFromPlan({
+        plan_id: data.active_plan.id,
+        meal_index,
+        log_date: date,
+      });
+      haptic.success();
+      load();
+    } catch (e) { haptic.error(); }
+  };
+
+  if (loading) return <Spinner text="Загружаем дневник…"/>;
+
+  const totals = data?.totals || { calories: 0, protein_g: 0, fat_g: 0, carbs_g: 0 };
+  const entries = data?.entries || [];
+  const plan = data?.active_plan;
+  const targets = data?.targets;
+
+  return (
+    <div>
+      <DateStepper value={date} onChange={setDate}/>
+
+      {!targets && (
+        <div className="card" style={{ marginBottom: 14, background: 'rgba(0,122,255,0.08)' }}>
+          <p style={{ fontWeight: 600, marginBottom: 6 }}>Установи цели</p>
+          <p className="muted text-sm" style={{ marginBottom: 12 }}>
+            Открой калькулятор — мы посчитаем калории и БЖУ по твоим параметрам и сохраним их.
+          </p>
+          <Btn full variant="primary" icon="scale" onClick={onJumpToCalc}>
+            Открыть калькулятор
+          </Btn>
+        </div>
+      )}
+
+      <MacroSummary totals={totals} targets={targets}/>
+
+      <div className="spacer-md"/>
+
+      {plan && (
+        <>
+          <div className="row-spread" style={{ padding: '0 4px 8px' }}>
+            <p className="section-title" style={{ margin: 0 }}>{plan.title}</p>
+            <Pill color="green" icon="check">Активный план</Pill>
+          </div>
+          <div className="grouped" style={{ marginBottom: 14 }}>
+            {(plan.meals || []).map((m, i) => {
+              const itemsCount = (m.items || []).length;
+              const sumKcal = (m.items || []).reduce((s, x) => s + (x.kcal || 0), 0);
+              return (
+                <div key={i} className="grouped-row tappable"
+                     onClick={() => logFromPlanMeal(i)}>
+                  <div style={{ width: 38, height: 38, borderRadius: 12, background: 'rgba(48,209,88,0.16)',
+                                display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Icon name="fork" size={18} color="#30D158"/>
+                  </div>
+                  <div className="gr-label">
+                    <p className="text-md" style={{ fontWeight: 600 }}>{m.name} {m.time && <span className="muted text-xs">· {m.time}</span>}</p>
+                    <p className="muted text-xs">
+                      {itemsCount} {itemsCount === 1 ? 'блюдо' : 'блюд'} · {Math.round(sumKcal)} ккал
+                    </p>
+                  </div>
+                  <Icon name="plus" size={18} color="var(--accent)"/>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      <div className="row-spread" style={{ padding: '0 4px 8px' }}>
+        <p className="section-title" style={{ margin: 0 }}>Дневник</p>
+        {entries.length > 0 && (
+          <button onClick={async () => {
+            if (!window.confirm('Очистить весь день?')) return;
+            await api.nutritionClearDay(date);
+            haptic.success();
+            load();
+          }} className="touch-target" style={{ color: 'var(--text-tertiary)', padding: 0 }}>
+            <Icon name="trash" size={16}/>
+          </button>
+        )}
+      </div>
+
+      {entries.length === 0 ? (
+        <Empty icon="apple" title="Пусто за этот день" sub="Добавь блюдо или съешь приём из плана"/>
+      ) : (
+        <div className="grouped" style={{ marginBottom: 14 }}>
+          {entries.map(e => (
+            <div key={e.id} className="grouped-row">
+              <div style={{ width: 38, height: 38, borderRadius: 12, background: 'rgba(255,107,53,0.14)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Icon name={e.source === 'plan' ? 'fork' : 'apple'} size={18} color="var(--accent)"/>
+              </div>
+              <div className="gr-label" style={{ minWidth: 0 }}>
+                <p className="ellipsis text-md" style={{ fontWeight: 600 }}>{e.item_name}</p>
+                <p className="muted text-xs">
+                  {e.meal_name ? `${e.meal_name} · ` : ''}
+                  {e.weight_g ? `${Math.round(e.weight_g)} г · ` : ''}
+                  {Math.round(e.calories)} ккал · Б {Math.round(e.protein_g)} · Ж {Math.round(e.fat_g)} · У {Math.round(e.carbs_g)}
+                </p>
+              </div>
+              <button className="touch-target" onClick={() => remove(e.id)}
+                      style={{ color: 'var(--accent-2)' }}>
+                <Icon name="trash" size={16}/>
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <Btn full variant="primary" icon="plus" onClick={() => setShowQuick(true)}>
+        Добавить блюдо
+      </Btn>
+
+      <Sheet open={showQuick} onClose={() => setShowQuick(false)} title="Добавить в дневник">
+        <QuickAddForm
+          date={date}
+          onSaved={() => { setShowQuick(false); load(); }}
+          onCancel={() => setShowQuick(false)}/>
+      </Sheet>
+    </div>
+  );
+}
+
+function QuickAddForm({ date, onSaved, onCancel }) {
+  const [form, setForm] = useState({
+    item_name: '', meal_name: 'Перекус',
+    weight_g: '', calories: '', protein_g: '', fat_g: '', carbs_g: '',
+  });
+  const [saving, setSaving] = useState(false);
+
+  const upd = (field, val) => setForm(f => ({ ...f, [field]: val }));
+
+  const save = async () => {
+    if (!form.item_name.trim()) { haptic.error(); return; }
+    setSaving(true);
+    try {
+      await api.nutritionAddLog({
+        log_date: date,
+        meal_name: form.meal_name,
+        item_name: form.item_name.trim(),
+        weight_g: parseFloat(form.weight_g) || 0,
+        calories: parseFloat(form.calories) || 0,
+        protein_g: parseFloat(form.protein_g) || 0,
+        fat_g: parseFloat(form.fat_g) || 0,
+        carbs_g: parseFloat(form.carbs_g) || 0,
+      });
+      haptic.success();
+      onSaved();
+    } catch (e) { haptic.error(); setSaving(false); }
+  };
+
+  return (
+    <div>
+      <div style={{ marginBottom: 10 }}>
+        <p className="input-label">Блюдо</p>
+        <input className="input" placeholder="Например: Гречка с курицей"
+               value={form.item_name} onChange={e => upd('item_name', e.target.value)}/>
+      </div>
+
+      <div style={{ marginBottom: 10 }}>
+        <p className="input-label">Приём пищи</p>
+        <div className="chips">
+          {['Завтрак','Обед','Ужин','Перекус'].map(m => (
+            <div key={m}
+                 className={`chip ${form.meal_name === m ? 'active' : ''}`}
+                 onClick={() => { haptic.select(); upd('meal_name', m); }}>{m}</div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 10 }}>
+        <div>
+          <p className="input-label">Вес, г</p>
+          <input className="input tnum" inputMode="decimal" placeholder="100"
+                 value={form.weight_g} onChange={e => upd('weight_g', e.target.value.replace(',', '.'))}/>
+        </div>
+        <div>
+          <p className="input-label">Калории</p>
+          <input className="input tnum" inputMode="decimal" placeholder="350"
+                 value={form.calories} onChange={e => upd('calories', e.target.value.replace(',', '.'))}/>
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 14 }}>
+        {[
+          { f: 'protein_g', label: 'Б, г', color: MACRO_COLORS.protein },
+          { f: 'fat_g',     label: 'Ж, г', color: MACRO_COLORS.fat },
+          { f: 'carbs_g',   label: 'У, г', color: MACRO_COLORS.carbs },
+        ].map(({ f, label, color }) => (
+          <div key={f}>
+            <p className="input-label" style={{ color }}>{label}</p>
+            <input className="input tnum" inputMode="decimal" placeholder="0"
+                   value={form[f]} onChange={e => upd(f, e.target.value.replace(',', '.'))}/>
+          </div>
+        ))}
+      </div>
+
+      <Btn full variant="primary" icon="check" onClick={save} disabled={saving || !form.item_name.trim()}>
+        {saving ? 'Сохраняем…' : 'Добавить'}
+      </Btn>
+      <div className="spacer-sm"/>
+      <Btn full variant="secondary" onClick={onCancel}>Отмена</Btn>
+    </div>
+  );
+}
+
+function NutritionCalc({ profile, onSaved }) {
+  const seed = profile || {};
+  const [form, setForm] = useState({
+    sex: seed.sex || 'male',
+    age: seed.age ?? 30,
+    height_cm: seed.height_cm ?? 175,
+    weight_kg: seed.weight_kg ?? 75,
+    activity: seed.activity || 'moderate',
+    goal: seed.goal || 'maintain',
+  });
+  const [calc, setCalc] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const upd = (f, v) => setForm(s => ({ ...s, [f]: v }));
+
+  const compute = async () => {
+    setBusy(true);
+    try {
+      const res = await api.nutritionCalc(form);
+      setCalc(res);
+      haptic.medium();
+    } catch (e) { haptic.error(); }
+    finally { setBusy(false); }
+  };
+
+  const apply = async () => {
+    if (!calc) return;
+    setBusy(true);
+    try {
+      await api.nutritionPutProfile({ ...form, ...calc });
+      haptic.success();
+      onSaved?.();
+    } catch (e) { haptic.error(); }
+    finally { setBusy(false); }
+  };
+
+  return (
+    <div>
+      <p className="section-title" style={{ marginTop: 0 }}>Параметры</p>
+      <div className="card" style={{ marginBottom: 14 }}>
+        <p className="input-label">Пол</p>
+        <div className="chips" style={{ marginBottom: 12 }}>
+          {Object.entries(SEX_LABELS).map(([k, v]) => (
+            <div key={k} className={`chip ${form.sex === k ? 'active' : ''}`}
+                 onClick={() => { haptic.select(); upd('sex', k); }}>{v}</div>
+          ))}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 12 }}>
+          <div>
+            <p className="input-label">Возраст</p>
+            <input className="input tnum" inputMode="numeric" value={form.age}
+                   onChange={e => upd('age', parseInt(e.target.value.replace(/\D/g, '')) || 0)}/>
+          </div>
+          <div>
+            <p className="input-label">Рост, см</p>
+            <input className="input tnum" inputMode="numeric" value={form.height_cm}
+                   onChange={e => upd('height_cm', parseInt(e.target.value.replace(/\D/g, '')) || 0)}/>
+          </div>
+          <div>
+            <p className="input-label">Вес, кг</p>
+            <input className="input tnum" inputMode="decimal" value={form.weight_kg}
+                   onChange={e => upd('weight_kg', parseFloat(e.target.value.replace(',', '.')) || 0)}/>
+          </div>
+        </div>
+
+        <p className="input-label">Активность</p>
+        <div className="chips" style={{ marginBottom: 12 }}>
+          {Object.entries(ACTIVITY_LABELS).map(([k, v]) => (
+            <div key={k} className={`chip ${form.activity === k ? 'active' : ''}`}
+                 onClick={() => { haptic.select(); upd('activity', k); }}>{v}</div>
+          ))}
+        </div>
+
+        <p className="input-label">Цель</p>
+        <div className="chips">
+          {Object.entries(NUTR_GOAL_LABELS).map(([k, v]) => (
+            <div key={k} className={`chip ${form.goal === k ? 'active' : ''}`}
+                 onClick={() => { haptic.select(); upd('goal', k); }}>{v}</div>
+          ))}
+        </div>
+      </div>
+
+      <Btn full variant="primary" icon="scale" onClick={compute} disabled={busy}>
+        {busy && !calc ? 'Считаем…' : 'Рассчитать'}
+      </Btn>
+
+      {calc && (
+        <>
+          <div className="spacer-md"/>
+          <p className="section-title" style={{ marginTop: 0 }}>Рекомендация</p>
+
+          <div className="card" style={{ marginBottom: 12 }}>
+            <div className="row-spread" style={{ marginBottom: 12 }}>
+              <div>
+                <p className="muted text-sm">Калории / день</p>
+                <p className="tnum" style={{ fontSize: 30, fontWeight: 700, color: 'var(--accent)', letterSpacing: '-0.5px' }}>
+                  {calc.target_calories}
+                </p>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <p className="muted text-xs">BMR · TDEE</p>
+                <p className="tnum text-md" style={{ fontWeight: 600 }}>
+                  {calc.bmr} · {calc.tdee}
+                </p>
+              </div>
+            </div>
+            <div className="macro-grid">
+              {[
+                { k: 'target_protein_g', label: 'Б, г', color: MACRO_COLORS.protein },
+                { k: 'target_fat_g',     label: 'Ж, г', color: MACRO_COLORS.fat },
+                { k: 'target_carbs_g',   label: 'У, г', color: MACRO_COLORS.carbs },
+                { k: 'target_water_ml',  label: 'Вода, мл', color: '#5AC8FA' },
+              ].map(m => (
+                <div key={m.k} className="macro-tile">
+                  <p className="label" style={{ color: m.color }}>{m.label}</p>
+                  <p className="val tnum">{calc[m.k]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <Btn full variant="success" icon="check" onClick={apply} disabled={busy}>
+            {busy ? 'Сохраняем…' : 'Применить как цель'}
+          </Btn>
+        </>
+      )}
+    </div>
+  );
+}
+
+function MealPlanEditor({ existing, onCancel, onSaved }) {
+  const isEdit = !!(existing && existing.id);
+  const [title, setTitle] = useState(existing?.title || '');
+  const [meals, setMeals] = useState(() => {
+    if (existing?.meals?.length) {
+      return existing.meals.map(m => ({
+        name: m.name || 'Приём пищи',
+        time: m.time || '',
+        items: (m.items || []).map(it => ({
+          name: it.name || '',
+          weight_g: it.weight_g ?? '',
+          kcal: it.kcal ?? it.calories ?? '',
+          p: it.p ?? it.protein_g ?? '',
+          f: it.f ?? it.fat_g ?? '',
+          c: it.c ?? it.carbs_g ?? '',
+        })),
+      }));
+    }
+    return [
+      { name: 'Завтрак', time: '08:00', items: [{ name: '', weight_g: '', kcal: '', p: '', f: '', c: '' }] },
+      { name: 'Обед',    time: '13:00', items: [{ name: '', weight_g: '', kcal: '', p: '', f: '', c: '' }] },
+      { name: 'Ужин',    time: '19:00', items: [{ name: '', weight_g: '', kcal: '', p: '', f: '', c: '' }] },
+    ];
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const totalKcal = meals.reduce((s, m) =>
+    s + (m.items || []).reduce((ss, x) => ss + (parseFloat(x.kcal) || 0), 0), 0);
+
+  const addMeal = () => {
+    haptic.light();
+    setMeals(m => [...m, { name: 'Приём пищи', time: '', items: [{ name: '', weight_g: '', kcal: '', p: '', f: '', c: '' }] }]);
+  };
+  const rmMeal = i => { haptic.warning(); setMeals(m => m.filter((_, idx) => idx !== i)); };
+  const updMeal = (i, f, v) => setMeals(m => m.map((row, idx) => idx === i ? { ...row, [f]: v } : row));
+
+  const addItem = mi => {
+    haptic.light();
+    setMeals(m => m.map((row, idx) => idx === mi
+      ? { ...row, items: [...row.items, { name: '', weight_g: '', kcal: '', p: '', f: '', c: '' }] } : row));
+  };
+  const rmItem = (mi, ii) => {
+    haptic.warning();
+    setMeals(m => m.map((row, idx) => idx === mi
+      ? { ...row, items: row.items.filter((_, k) => k !== ii) } : row));
+  };
+  const updItem = (mi, ii, f, v) =>
+    setMeals(m => m.map((row, idx) => idx === mi
+      ? { ...row, items: row.items.map((it, k) => k === ii ? { ...it, [f]: v } : it) } : row));
+
+  const save = async () => {
+    if (!title.trim()) { setError('Введи название'); haptic.error(); return; }
+    if (!meals.length) { setError('Добавь приём пищи'); haptic.error(); return; }
+    setError('');
+    setSaving(true);
+    try {
+      const payload = {
+        title: title.trim(),
+        meals: meals.map(m => ({
+          name: m.name.trim() || 'Приём пищи',
+          time: m.time,
+          items: (m.items || [])
+            .filter(it => (it.name || '').trim())
+            .map(it => ({
+              name: it.name.trim(),
+              weight_g: parseFloat(it.weight_g) || 0,
+              kcal: parseFloat(it.kcal) || 0,
+              p:    parseFloat(it.p) || 0,
+              f:    parseFloat(it.f) || 0,
+              c:    parseFloat(it.c) || 0,
+            })),
+        })).filter(m => m.items.length > 0),
+        is_active: existing?.is_active ?? true,
+      };
+      if (!payload.meals.length) {
+        setError('В каждом приёме должно быть хотя бы одно блюдо с названием');
+        haptic.error(); setSaving(false); return;
+      }
+      if (isEdit) await api.nutritionUpdatePlan(existing.id, payload);
+      else await api.nutritionCreatePlan(payload);
+      haptic.success();
+      onSaved();
+    } catch (e) {
+      setError(e.message || 'Не удалось сохранить');
+      haptic.error();
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <div className="row" style={{ marginBottom: 14, padding: '4px 0' }}>
+          <button className="touch-target" onClick={onCancel} style={{ color: 'var(--accent)' }}>
+            <Icon name="back" size={22}/>
+          </button>
+          <h2 style={{ flex: 1 }}>{isEdit ? 'Редактирование' : 'Новый план питания'}</h2>
+        </div>
+
+        <div className="card" style={{ marginBottom: 12 }}>
+          <p className="input-label">Название</p>
+          <input className="input" placeholder="Например: 2200 ккал · набор массы"
+                 value={title} onChange={e => setTitle(e.target.value)}/>
+          <div className="row-spread" style={{ marginTop: 12 }}>
+            <span className="muted text-sm">Всего за день</span>
+            <span className="tnum" style={{ fontWeight: 700, color: 'var(--accent)' }}>
+              {Math.round(totalKcal)} ккал
+            </span>
+          </div>
+        </div>
+
+        {meals.map((m, mi) => (
+          <div key={mi} className="card" style={{ marginBottom: 10 }}>
+            <div className="row" style={{ marginBottom: 10, gap: 8 }}>
+              <input className="input" style={{ flex: 1, height: 44 }} value={m.name}
+                     placeholder="Завтрак / Обед…"
+                     onChange={e => updMeal(mi, 'name', e.target.value)}/>
+              <input className="input tnum" style={{ width: 84, height: 44, textAlign: 'center' }}
+                     placeholder="08:00" value={m.time}
+                     onChange={e => updMeal(mi, 'time', e.target.value)}/>
+              {meals.length > 1 && (
+                <button className="touch-target" onClick={() => rmMeal(mi)} style={{ color: 'var(--accent-2)' }}>
+                  <Icon name="trash" size={18}/>
+                </button>
+              )}
+            </div>
+
+            {m.items.map((it, ii) => (
+              <div key={ii} style={{ background: 'var(--bg-tertiary)', borderRadius: 10, padding: 8, marginBottom: 6 }}>
+                <div className="row" style={{ gap: 6, marginBottom: 6 }}>
+                  <input className="input" style={{ flex: 1, height: 38, padding: '0 10px', fontSize: 14, background: 'rgba(255,255,255,0.06)' }}
+                         placeholder="Название блюда" value={it.name}
+                         onChange={e => updItem(mi, ii, 'name', e.target.value)}/>
+                  <input className="input tnum" style={{ width: 56, height: 38, textAlign: 'center', padding: 0, fontSize: 14, background: 'rgba(255,255,255,0.06)' }}
+                         inputMode="decimal" placeholder="г"
+                         value={it.weight_g}
+                         onChange={e => updItem(mi, ii, 'weight_g', e.target.value.replace(',', '.'))}/>
+                  <button className="touch-target" onClick={() => rmItem(mi, ii)}
+                          style={{ color: 'var(--text-tertiary)', width: 32, height: 38 }}>
+                    <Icon name="close" size={14}/>
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 4 }}>
+                  {[
+                    { f: 'kcal', label: 'ккал', color: MACRO_COLORS.kcal },
+                    { f: 'p',    label: 'Б',    color: MACRO_COLORS.protein },
+                    { f: 'f',    label: 'Ж',    color: MACRO_COLORS.fat },
+                    { f: 'c',    label: 'У',    color: MACRO_COLORS.carbs },
+                  ].map(({ f, label, color }) => (
+                    <div key={f} style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 8, padding: '4px 6px' }}>
+                      <p style={{ fontSize: 9, color, fontWeight: 600, textAlign: 'center' }}>{label}</p>
+                      <input className="tnum" inputMode="decimal" placeholder="0"
+                             value={it[f]}
+                             onChange={e => updItem(mi, ii, f, e.target.value.replace(',', '.'))}
+                             style={{ width: '100%', textAlign: 'center', fontSize: 13, fontWeight: 600,
+                                      background: 'transparent', border: 'none', color: 'var(--text-primary)' }}/>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <Btn full variant="secondary" sm icon="plus" onClick={() => addItem(mi)}>
+              Блюдо
+            </Btn>
+          </div>
+        ))}
+
+        <Btn full variant="secondary" icon="plus" onClick={addMeal} style={{ marginBottom: 14 }}>
+          Добавить приём пищи
+        </Btn>
+
+        {error && (
+          <div className="card-flat" style={{ background: 'rgba(255,59,48,0.12)', padding: 12, marginBottom: 12 }}>
+            <p style={{ color: 'var(--accent-2)', fontSize: 13 }}>{error}</p>
+          </div>
+        )}
+
+        <Btn full variant="success" icon="check" onClick={save} disabled={saving}>
+          {saving ? 'Сохраняем…' : (isEdit ? 'Сохранить изменения' : 'Создать план')}
+        </Btn>
+        <div className="spacer-sm"/>
+        <Btn full variant="secondary" onClick={onCancel}>Отмена</Btn>
+      </div>
+    </div>
+  );
+}
+
+/* ─── AI Meal Plan Wizard ────────────────────────────────── */
+const DIET_OPTIONS = [
+  { k: 'balanced',      icon: '⚖️', label: 'Сбалансированно', sub: 'БЖУ в норме' },
+  { k: 'high_protein',  icon: '💪', label: 'Высокобелковая',  sub: 'для набора мышц' },
+  { k: 'low_carb',      icon: '🥩', label: 'Низкоуглеводная',  sub: 'мало быстрых углей' },
+  { k: 'keto',          icon: '🥑', label: 'Кето',             sub: 'много жиров' },
+  { k: 'vegetarian',    icon: '🥗', label: 'Вегетарианская',   sub: 'без мяса' },
+  { k: 'vegan',         icon: '🌱', label: 'Веганская',        sub: 'растительная' },
+  { k: 'mediterranean', icon: '🐟', label: 'Средиземноморская', sub: 'оливковое масло, рыба' },
+];
+
+function NutritionAIWizard({ profile, onCancel, onSaved, onOpenEditor }) {
+  const [step, setStep] = useState(0); // 0 diet, 1 meals, 2 exclude, 3 generating, 4 preview
+  const [form, setForm] = useState({ diet: 'balanced', meals_per_day: 4, exclude: '' });
+  const [plan, setPlan] = useState(null);
+  const [error, setError] = useState('');
+  const [genElapsed, setGenElapsed] = useState(0);
+  const [saving, setSaving] = useState(false);
+
+  const generate = async (overrides = {}) => {
+    const payload = { ...form, ...overrides };
+    console.info('[ai-meal] generate', payload);
+    setStep(3); setError(''); setGenElapsed(0);
+    const t0 = Date.now();
+    const tick = setInterval(() => setGenElapsed(Math.round((Date.now() - t0) / 1000)), 250);
+    const watchdog = setTimeout(() => {
+      console.warn('[ai-meal] generation > 60s — opening diag');
+      window.__diag.open();
+    }, 60000);
+    try {
+      const res = await api.nutritionAIGenerate(payload);
+      setPlan(res.plan);
+      setStep(4);
+      haptic.success();
+    } catch (e) {
+      if (e.paywall) { setStep(2); }
+      else {
+        console.error('[ai-meal] failed:', e.message);
+        setError(e.message || 'Не удалось сгенерировать план');
+        setStep(2);
+        haptic.error();
+        window.__diag.open();
+      }
+    } finally {
+      clearInterval(tick);
+      clearTimeout(watchdog);
+    }
+  };
+
+  const save = async () => {
+    if (!plan) return;
+    setSaving(true);
+    try {
+      await api.nutritionCreatePlan({ title: plan.title, meals: plan.meals, is_active: true });
+      haptic.success();
+      onSaved();
+    } catch (e) {
+      if (!e.paywall) { haptic.error(); }
+      setSaving(false);
+    }
+  };
+
+  const totalKcal = plan ? plan.meals.reduce((s, m) =>
+    s + (m.items || []).reduce((ss, x) => ss + (x.kcal || 0), 0), 0) : 0;
+  const totalP = plan ? plan.meals.reduce((s, m) =>
+    s + (m.items || []).reduce((ss, x) => ss + (x.p || 0), 0), 0) : 0;
+  const totalF = plan ? plan.meals.reduce((s, m) =>
+    s + (m.items || []).reduce((ss, x) => ss + (x.f || 0), 0), 0) : 0;
+  const totalC = plan ? plan.meals.reduce((s, m) =>
+    s + (m.items || []).reduce((ss, x) => ss + (x.c || 0), 0), 0) : 0;
+
+  // Header
+  const Hdr = ({ children }) => (
+    <div className="row" style={{ marginBottom: 14, padding: '4px 0', gap: 8 }}>
+      <button className="touch-target" onClick={onCancel} style={{ color: 'var(--accent)' }}>
+        <Icon name="back" size={22}/>
+      </button>
+      <h2 style={{ flex: 1 }}>{children}</h2>
+    </div>
+  );
+
+  if (step === 3) return (
+    <div className="page fade-in">
+      <div className="content" style={{ textAlign: 'center', padding: '40px 16px' }}>
+        <div style={{ fontSize: 56, marginBottom: 16, animation: 'pulse 1.6s ease-in-out infinite' }}>🥗</div>
+        <h3 style={{ marginBottom: 6 }}>AI составляет рацион</h3>
+        <p className="muted text-md" style={{ marginBottom: 4 }}>
+          Подбираем блюда под цели и предпочтения
+        </p>
+        <p className="muted-2 text-sm tnum" style={{ marginBottom: 20 }}>⏱ {genElapsed}s</p>
+        {genElapsed > 25 && (
+          <p className="muted-2 text-sm" style={{ maxWidth: 300, margin: '0 auto 16px' }}>
+            Запрос идёт дольше обычного. Если зависло — открой лог и пришли его.
+          </p>
+        )}
+        <Btn variant="secondary" sm icon="bug" onClick={() => window.__diag.open()}>Открыть лог</Btn>
+      </div>
+    </div>
+  );
+
+  if (step === 4 && plan) return (
+    <div className="page fade-in">
+      <div className="content">
+        <Hdr>AI-план питания</Hdr>
+
+        <div className="card" style={{ marginBottom: 14 }}>
+          <h3 style={{ marginBottom: 10 }}>{plan.title}</h3>
+          <div className="macro-grid">
+            <div className="macro-tile">
+              <p className="label" style={{ color: MACRO_COLORS.kcal }}>ккал</p>
+              <p className="val tnum">{Math.round(totalKcal)}</p>
+            </div>
+            <div className="macro-tile">
+              <p className="label" style={{ color: MACRO_COLORS.protein }}>Б, г</p>
+              <p className="val tnum">{Math.round(totalP)}</p>
+            </div>
+            <div className="macro-tile">
+              <p className="label" style={{ color: MACRO_COLORS.fat }}>Ж, г</p>
+              <p className="val tnum">{Math.round(totalF)}</p>
+            </div>
+            <div className="macro-tile">
+              <p className="label" style={{ color: MACRO_COLORS.carbs }}>У, г</p>
+              <p className="val tnum">{Math.round(totalC)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ maxHeight: 400, overflowY: 'auto', margin: '0 -4px 16px', padding: '0 4px' }}>
+          {plan.meals.map((m, i) => {
+            const mKcal = (m.items || []).reduce((s, x) => s + (x.kcal || 0), 0);
+            return (
+              <div key={i} className="card-flat" style={{ marginBottom: 10, padding: 14 }}>
+                <div className="row-spread" style={{ marginBottom: 10 }}>
+                  <p style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                    {m.name} {m.time && <span className="muted text-xs">· {m.time}</span>}
+                  </p>
+                  <span className="tnum text-sm" style={{ fontWeight: 600 }}>{Math.round(mKcal)} ккал</span>
+                </div>
+                {(m.items || []).map((it, j) => (
+                  <div key={j} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
+                                        padding: '8px 0', borderBottom: j === m.items.length - 1 ? 'none' : '0.5px solid var(--separator)' }}>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <p className="text-md ellipsis" style={{ marginBottom: 2 }}>{it.name}</p>
+                      <p className="muted text-xs">
+                        {it.weight_g ? `${Math.round(it.weight_g)} г · ` : ''}
+                        Б {Math.round(it.p)} · Ж {Math.round(it.f)} · У {Math.round(it.c)}
+                      </p>
+                    </div>
+                    <span className="muted text-sm tnum" style={{ marginLeft: 8 }}>{Math.round(it.kcal)}</span>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+
+        <Btn full variant="success" icon="check" onClick={save} disabled={saving}>
+          {saving ? 'Сохраняем…' : 'Сохранить как активный план'}
+        </Btn>
+        <div className="spacer-sm"/>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Btn full variant="secondary" sm icon="edit" onClick={() => onOpenEditor?.(plan)}>
+            Редактировать
+          </Btn>
+          <Btn variant="secondary" sm icon="refresh" onClick={() => generate()}>{''}</Btn>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <Hdr>AI-план питания</Hdr>
+
+        <div className="step-dots">
+          {[0, 1, 2].map(i => (
+            <div key={i} className={`step-dot ${i < step ? 'done' : i === step ? 'active' : ''}`}/>
+          ))}
+        </div>
+
+        {profile?.target_calories ? (
+          <div className="card-flat" style={{ padding: '10px 14px', marginBottom: 14 }}>
+            <p className="muted text-xs" style={{ marginBottom: 4 }}>Целевые значения</p>
+            <p className="text-md" style={{ fontWeight: 600 }}>
+              <span className="tnum">{profile.target_calories}</span> ккал ·
+              Б <span className="tnum">{profile.target_protein_g}</span> ·
+              Ж <span className="tnum">{profile.target_fat_g}</span> ·
+              У <span className="tnum">{profile.target_carbs_g}</span>
+            </p>
+          </div>
+        ) : (
+          <div className="card-flat" style={{ background: 'rgba(255,159,10,0.12)', padding: 12, marginBottom: 14 }}>
+            <p style={{ color: '#FF9F0A', fontSize: 13 }}>
+              Цели не заданы — рассчитаем стандартный рацион 2200 ккал. Сначала открой калькулятор для точности.
+            </p>
+          </div>
+        )}
+
+        {step === 0 && <>
+          <h3 style={{ marginBottom: 4 }}>Стиль питания</h3>
+          <p className="muted text-md" style={{ marginBottom: 10 }}>Что предпочитаешь?</p>
+          <div className="choices" style={{ gridTemplateColumns: '1fr 1fr' }}>
+            {DIET_OPTIONS.map(d => (
+              <div key={d.k} className={`choice ${form.diet === d.k ? 'selected' : ''}`}
+                   onClick={() => {
+                     haptic.select();
+                     setForm(f => ({ ...f, diet: d.k }));
+                     setTimeout(() => setStep(1), 200);
+                   }}>
+                <div className="choice-icon">{d.icon}</div>
+                <div className="choice-label">{d.label}</div>
+                <div className="choice-sub">{d.sub}</div>
+              </div>
+            ))}
+          </div>
+        </>}
+
+        {step === 1 && <>
+          <h3 style={{ marginBottom: 16 }}>Сколько приёмов в день?</h3>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
+            {[3, 4, 5, 6].map(n => (
+              <div key={n} className={`choice ${form.meals_per_day === n ? 'selected' : ''}`}
+                   style={{ flex: 1, minWidth: 64, padding: '20px 0', alignItems: 'center' }}
+                   onClick={() => {
+                     haptic.select();
+                     setForm(f => ({ ...f, meals_per_day: n }));
+                     setTimeout(() => setStep(2), 200);
+                   }}>
+                <span style={{ fontSize: 28, fontWeight: 700, lineHeight: 1 }} className="tnum">{n}</span>
+              </div>
+            ))}
+          </div>
+        </>}
+
+        {step === 2 && <>
+          <h3 style={{ marginBottom: 4 }}>Что исключить?</h3>
+          <p className="muted text-md" style={{ marginBottom: 10 }}>
+            Аллергии, нелюбимые продукты — необязательно
+          </p>
+          <textarea className="input" rows={3} placeholder="Например: не люблю грибы, аллергия на орехи"
+                    value={form.exclude}
+                    onChange={e => setForm(f => ({ ...f, exclude: e.target.value }))}
+                    style={{ marginBottom: 14 }}/>
+          {error && (
+            <div className="card-flat" style={{ background: 'rgba(255,59,48,0.12)', padding: 12, marginBottom: 12 }}>
+              <p style={{ color: 'var(--accent-2)', fontSize: 13 }}>{error}</p>
+            </div>
+          )}
+          <Btn full variant="primary" icon="sparkle" onClick={() => generate()}>
+            Сгенерировать план
+          </Btn>
+        </>}
+      </div>
+    </div>
+  );
+}
+
+function NutritionPlans({ onEdit, onCreate, onAICreate }) {
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = () => {
+    setLoading(true);
+    api.nutritionListPlans().then(setPlans).finally(() => setLoading(false));
+  };
+  useEffect(() => { load(); }, []);
+
+  const remove = async id => {
+    if (!window.confirm('Удалить план питания?')) return;
+    haptic.warning();
+    await api.nutritionDeletePlan(id);
+    haptic.success();
+    load();
+  };
+
+  const activate = async id => {
+    haptic.medium();
+    try {
+      await api.nutritionActivatePlan(id);
+      haptic.success();
+      load();
+    } catch (e) { haptic.error(); }
+  };
+
+  if (loading) return <Spinner text="Загружаем планы…"/>;
+
+  return (
+    <div>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
+        <Btn full variant="primary" icon="sparkle" onClick={onAICreate}>
+          AI-план
+        </Btn>
+        <Btn full variant="secondary" icon="plus" onClick={onCreate}>
+          Вручную
+        </Btn>
+      </div>
+
+      {plans.length === 0 ? (
+        <Empty icon="leaf" title="Нет планов" sub="Сгенерируй рацион через AI или собери шаблон дня вручную"/>
+      ) : (
+        <div className="grouped">
+          {plans.map(p => {
+            const totalKcal = (p.meals || []).reduce((s, m) =>
+              s + (m.items || []).reduce((ss, x) => ss + (x.kcal || 0), 0), 0);
+            const itemCount = (p.meals || []).reduce((s, m) => s + (m.items || []).length, 0);
+            return (
+              <div key={p.id} className="grouped-row tappable" onClick={() => onEdit(p)}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(48,209,88,0.16)',
+                              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon name="leaf" size={20} color="#30D158"/>
+                </div>
+                <div className="gr-label" style={{ minWidth: 0 }}>
+                  <div className="row" style={{ gap: 8, marginBottom: 2 }}>
+                    {p.is_active && <Pill color="green">Активный</Pill>}
+                    <p className="ellipsis text-md" style={{ fontWeight: 600 }}>{p.title}</p>
+                  </div>
+                  <p className="muted text-xs">
+                    {p.meals?.length || 0} приёмов · {itemCount} блюд · {Math.round(totalKcal)} ккал
+                  </p>
+                </div>
+                {!p.is_active && (
+                  <button className="touch-target" onClick={e => { e.stopPropagation(); activate(p.id); }}
+                          style={{ color: 'var(--accent-3)' }}>
+                    <Icon name="check" size={18}/>
+                  </button>
+                )}
+                <button className="touch-target" onClick={e => { e.stopPropagation(); remove(p.id); }}
+                        style={{ color: 'var(--accent-2)' }}>
+                  <Icon name="trash" size={16}/>
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function NutritionPage() {
+  const [tab, setTab] = useState('log');
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [editorPlan, setEditorPlan] = useState(null);
+  const [creating, setCreating] = useState(false);
+  const [aiWizard, setAiWizard] = useState(false);
+
+  const refreshProfile = useCallback(() => {
+    api.nutritionProfile().then(r => setProfile(r.profile)).finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => { refreshProfile(); }, [refreshProfile]);
+
+  if (loading) return <Spinner text="Загружаем питание…"/>;
+
+  if (creating) return (
+    <MealPlanEditor onCancel={() => setCreating(false)}
+                    onSaved={() => { setCreating(false); setTab('plan'); }}/>
+  );
+  if (editorPlan) return (
+    <MealPlanEditor existing={editorPlan}
+                    onCancel={() => setEditorPlan(null)}
+                    onSaved={() => { setEditorPlan(null); setTab('plan'); }}/>
+  );
+  if (aiWizard) return (
+    <NutritionAIWizard
+      profile={profile}
+      onCancel={() => setAiWizard(false)}
+      onSaved={() => { setAiWizard(false); setTab('plan'); }}
+      onOpenEditor={plan => { setAiWizard(false); setEditorPlan(plan); }}/>
+  );
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <div className="row-spread" style={{ padding: '4px 4px 14px' }}>
+          <div>
+            <h1>Питание</h1>
+            {profile?.target_calories
+              ? <p className="muted text-md" style={{ marginTop: 4 }}>Цель — {profile.target_calories} ккал/день</p>
+              : <p className="muted text-md" style={{ marginTop: 4 }}>Установи цели в калькуляторе</p>}
+          </div>
+          {profile && (
+            <Pill color="green" icon="leaf">
+              {NUTR_GOAL_LABELS[profile.goal]?.replace(/^\S+\s/, '') || profile.goal}
+            </Pill>
+          )}
+        </div>
+
+        <div className="segmented" style={{ marginBottom: 14 }}>
+          {[
+            { id: 'log',  label: 'Дневник'    },
+            { id: 'plan', label: 'План'       },
+            { id: 'calc', label: 'Калькулятор' },
+          ].map(t => (
+            <button key={t.id} className={tab === t.id ? 'active' : ''}
+                    onClick={() => { haptic.select(); setTab(t.id); }}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'log'  && <NutritionLog profile={profile} onJumpToCalc={() => setTab('calc')}/>}
+        {tab === 'plan' && (
+          <NutritionPlans
+            onCreate={() => setCreating(true)}
+            onAICreate={() => setAiWizard(true)}
+            onEdit={setEditorPlan}/>
+        )}
+        {tab === 'calc' && <NutritionCalc profile={profile} onSaved={refreshProfile}/>}
+      </div>
+    </div>
+  );
+}
+
+/* ─── PROFILE PAGE ───────────────────────────────────────── */
+function ProfilePage({ user, setUser }) {
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState({
+    goal: user?.goal || '',
+    level: user?.level || '',
+    equipment: user?.equipment || '',
+    days_per_week: user?.days_per_week || 3,
+  });
+  const [saving, setSaving] = useState(false);
+  const [buying, setBuying] = useState(false);
+  const { limits } = useLimits();
+  const isPro = limits?.is_pro || user?.tier === 'pro';
+
+  const save = async () => {
+    setSaving(true);
+    try { await api.updateMe(form); setUser(u => ({ ...u, ...form })); setEditing(false); haptic.success(); }
+    catch (e) { haptic.error(); }
+    finally { setSaving(false); }
+  };
+
+  const upgrade = async () => {
+    setBuying(true);
+    try {
+      const { invoice_link } = await api.createInvoice('pro');
+      const opened = tg?.openInvoice?.(invoice_link, status => {
+        if (status === 'paid') {
+          haptic.success();
+          window.dispatchEvent(new CustomEvent('fitflow:upgraded'));
+        } else if (status === 'failed') haptic.error();
+        else if (status === 'cancelled') haptic.warning();
+        setBuying(false);
+      });
+      if (opened === undefined) { window.open(invoice_link, '_blank'); setBuying(false); }
+    } catch (e) { haptic.error(); setBuying(false); }
+  };
+
+  const goalLabels = { lose_weight: '🔥 Похудение', gain_muscle: '💪 Набор массы', strength: '🏋️ Сила', keep_fit: '⚡ Форма' };
+  const levelLabels = { beginner: '🌱 Новичок', intermediate: '📈 Средний', advanced: '🔥 Продвинутый' };
+  const equipLabels = { gym: '🏋️ Полный зал', home: '🏠 Гантели', bodyweight: '🤸 Своё тело' };
+
+  const Row = ({ label, value }) => (
+    <div className="grouped-row">
+      <span className="gr-label">{label}</span>
+      <span className="gr-value">{value || '—'}</span>
+    </div>
+  );
+
+  const ChipSelect = ({ label, field, options }) => (
+    <div style={{ marginBottom: 16 }}>
+      <p className="input-label">{label}</p>
+      <div className="chips">
+        {Object.entries(options).map(([k, v]) => (
+          <div key={k} className={`chip ${form[field] === k ? 'active' : ''}`}
+               onClick={() => { haptic.select(); setForm(f => ({ ...f, [field]: k })); }}>
+            {v}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="page fade-in">
+      <div className="content">
+        <div style={{ padding: '4px 4px 18px' }}>
+          <h1>Профиль</h1>
+        </div>
+
+        <div className="card-flat slide-up" style={{ background: 'var(--bg-card-solid)', textAlign: 'center', padding: 24 }}>
+          <div className="avatar" style={{ margin: '0 auto 14px' }}>
+            {user?.first_name?.[0] || '?'}
+          </div>
+          <h3 style={{ marginBottom: 4 }}>{user?.first_name || 'Атлет'}</h3>
+          {user?.username && <p className="muted text-md" style={{ marginBottom: 12 }}>@{user.username}</p>}
+          <Pill color={isPro ? 'orange' : 'blue'} icon={isPro ? 'crown' : 'bolt'}>
+            {isPro ? 'PRO' : 'FREE'}
+          </Pill>
+        </div>
+
+        {!isPro && limits && (
+          <>
+            <p className="section-title">Лимиты бесплатной версии</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
+              <LimitBadge slot={limits.plans} label="Планы" icon="clipboard"/>
+              <LimitBadge slot={limits.workouts_week} label="Тренировок на неделе" icon="flame"/>
+              <LimitBadge slot={limits.ai_today} label="AI-запросов сегодня" icon="sparkle"/>
+            </div>
+            <div className="card" style={{ background: 'var(--accent-grad)', color: '#fff', marginBottom: 18 }}>
+              <div className="row-spread" style={{ marginBottom: 8 }}>
+                <span style={{ fontWeight: 700, fontSize: 17 }}>FitFlow PRO</span>
+                <span className="tnum" style={{ fontWeight: 700 }}>350 ⭐ / мес.</span>
+              </div>
+              <p style={{ fontSize: 14, opacity: 0.9, marginBottom: 14 }}>
+                Безлимитные планы, тренировки и AI-тренер. Оплата через Telegram Stars.
+              </p>
+              <button onClick={upgrade} disabled={buying}
+                      className="btn btn-secondary btn-full"
+                      style={{ background: 'rgba(255,255,255,0.18)', color: '#fff', backdropFilter: 'var(--blur)' }}>
+                <Icon name="crown" size={18}/> {buying ? 'Открываем оплату…' : 'Оформить PRO'}
+              </button>
+            </div>
+          </>
+        )}
+
+        {!editing ? (
+          <>
+            <p className="section-title">Профиль тренировок</p>
+            <div className="grouped">
+              <Row label="Цель" value={goalLabels[user?.goal]}/>
+              <Row label="Уровень" value={levelLabels[user?.level]}/>
+              <Row label="Оборудование" value={equipLabels[user?.equipment]}/>
+              <Row label="Дней в неделю" value={user?.days_per_week ? `${user.days_per_week}` : null}/>
+            </div>
+            <div className="spacer-md"/>
+            <Btn full variant="secondary" icon="edit" onClick={() => setEditing(true)}>
+              Изменить профиль
+            </Btn>
+          </>
+        ) : (
+          <div className="card slide-up">
+            <h3 style={{ marginBottom: 16 }}>Изменить профиль</h3>
+            <ChipSelect label="Цель" field="goal" options={goalLabels}/>
+            <ChipSelect label="Уровень" field="level" options={levelLabels}/>
+            <ChipSelect label="Оборудование" field="equipment" options={equipLabels}/>
+            <div style={{ marginBottom: 16 }}>
+              <p className="input-label">Дней в неделю</p>
+              <div style={{ display: 'flex', gap: 6 }}>
+                {[1, 2, 3, 4, 5, 6, 7].map(d => (
+                  <div key={d}
+                       className={`chip ${form.days_per_week === d ? 'active' : ''}`}
+                       style={{ flex: 1, justifyContent: 'center', padding: '10px 0' }}
+                       onClick={() => { haptic.select(); setForm(f => ({ ...f, days_per_week: d })); }}>
+                    {d}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <Btn full variant="primary" icon="check" onClick={save} disabled={saving}>
+                {saving ? 'Сохраняем…' : 'Сохранить'}
+              </Btn>
+              <Btn variant="secondary" onClick={() => setEditing(false)}>Отмена</Btn>
+            </div>
+          </div>
+        )}
+
+        <p className="section-title">О приложении</p>
+        <div className="grouped">
+          <div className="grouped-row">
+            <span className="gr-label">Версия</span>
+            <span className="gr-value tnum">{window.__APP_VERSION__}</span>
+          </div>
+          <div className="grouped-row tappable" onClick={() => { haptic.select(); window.__diag.open(); }}>
+            <span className="gr-label">Диагностика</span>
+            <Icon name="chevright" size={16} color="var(--text-tertiary)"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Workout session persistence keys ──────────────────── */
+const _WK_SESSION_KEY = 'fitflow_active_workout';
+const _WK_SETS_KEY    = id => `fitflow_wk_sets_${id}`;
+const _WK_IDX_KEY     = id => `fitflow_wk_idx_${id}`;
+const _WK_START_KEY   = id => `fitflow_wk_start_${id}`;
+
+/* ─── App shell ──────────────────────────────────────────── */
+const NAV = [
+  { id: 'home',      icon: 'home',    label: 'Главная' },
+  { id: 'plans',     icon: 'plans',   label: 'Планы' },
+  { id: 'workout',   icon: 'workout', label: 'Тренировка' },
+  { id: 'nutrition', icon: 'apple',   label: 'Питание' },
+  { id: 'stats',     icon: 'stats',   label: 'Прогресс' },
+  { id: 'profile',   icon: 'profile', label: 'Профиль' },
+];
+
+function App() {
+  const [page, setPage] = useState(() => {
+    try { if (localStorage.getItem(_WK_SESSION_KEY)) return 'workout'; } catch {}
+    return 'home';
+  });
+  const [mounted, setMounted] = useState(() => {
+    try {
+      const p = localStorage.getItem(_WK_SESSION_KEY) ? 'workout' : 'home';
+      return { [p]: true };
+    } catch {}
+    return { home: true };
+  });
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const navigate = id => { setMounted(m => ({ ...m, [id]: true })); setPage(id); };
+
+  useEffect(() => {
+    api.getMe()
+      .then(setUser)
+      .catch(e => setError(e.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  height: '100vh', flexDirection: 'column', gap: 18 }}>
+      <div style={{ width: 64, height: 64, borderRadius: 20, background: 'var(--accent-grad)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    boxShadow: '0 12px 32px rgba(255,59,48,0.4)',
+                    animation: 'pulse 1.4s ease-in-out infinite' }}>
+        <Icon name="bolt" size={32} color="#fff"/>
+      </div>
+      <p className="muted text-md">FitFlow</p>
+    </div>
+  );
+
+  if (error) {
+    const hasTg = !!window.Telegram?.WebApp;
+    const initLen = tg?.initData?.length || 0;
+    const noInitData = hasTg && initLen === 0;
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    minHeight: '100vh', flexDirection: 'column', gap: 16, padding: 24, textAlign: 'center' }}>
+        <div style={{ width: 72, height: 72, borderRadius: 24, background: 'rgba(255,59,48,0.14)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6 }}>
+          <Icon name="close" size={36} color="var(--accent-2)"/>
+        </div>
+        <h2>Ошибка загрузки</h2>
+        <p className="muted text-md" style={{ maxWidth: 320 }}>{error}</p>
+        {!hasTg && (
+          <p className="muted-2 text-sm" style={{ maxWidth: 320 }}>
+            Похоже, страница открыта в обычном браузере. Открой её через бота
+            <b> @myfitflow_bot</b> — кнопка Mini App возле поля ввода.
+          </p>
+        )}
+        {noInitData && (
+          <p className="muted-2 text-sm" style={{ maxWidth: 320 }}>
+            Mini App загружен, но <b>initData пустой</b>. Закрой эту вкладку и
+            открой приложение через <b>@myfitflow_bot</b>.
+          </p>
+        )}
+        <Btn variant="secondary" sm icon="bug" onClick={() => window.__diag.open()}>Диагностика</Btn>
+      </div>
+    );
+  }
+
+  const pages = {
+    home:      <HomePage user={user} setPage={navigate}/>,
+    plans:     <PlansPage/>,
+    workout:   <WorkoutPage/>,
+    nutrition: <NutritionPage/>,
+    stats:     <StatsPage/>,
+    profile:   <ProfilePage user={user} setUser={setUser}/>,
+  };
+
+  return (
+    <div className="app">
+      <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+        {NAV.map(({ id }) => !mounted[id] ? null : (
+          <div key={id} style={{ display: page === id ? 'flex' : 'none',
+                                  flex: 1, flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>
+            {pages[id]}
+          </div>
+        ))}
+      </div>
+      <nav className="tabbar" role="tablist">
+        {NAV.map(({ id, icon, label }) => (
+          <button key={id} className={`tab-item ${page === id ? 'active' : ''}`}
+                  role="tab" aria-selected={page === id}
+                  onClick={() => { haptic.select(); navigate(id); }}>
+            <span className="tab-dot"/>
+            <Icon name={icon} size={24}/>
+            <span className="tab-label">{label}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+function Root() {
+  return (
+    <LimitsProvider>
+      <App/>
+      <Paywall/>
+      <DebugPanel/>
+    </LimitsProvider>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Root/>);
+</script>
+</body>
+</html>

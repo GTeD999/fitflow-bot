@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Подписки</h1>
+    <span class="text-gray-400 text-sm">{{ rows|length }} записей</span>
+</div>
+
+<div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-800 text-gray-400">
+            <tr>
+                <th class="px-4 py-3 text-left">Пользователь</th>
+                <th class="px-4 py-3 text-left">Тариф</th>
+                <th class="px-4 py-3 text-left">Статус</th>
+                <th class="px-4 py-3 text-left">Тип</th>
+                <th class="px-4 py-3 text-left">Начало</th>
+                <th class="px-4 py-3 text-left">Истекает</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+            {% for sub, user in rows %}
+            <tr class="hover:bg-gray-800 transition">
+                <td class="px-4 py-3">
+                    <div class="font-medium">{{ user.first_name or "—" }}</div>
+                    <div class="text-gray-400 text-xs">{{ "@" + user.username if user.username else user.telegram_id }}</div>
+                </td>
+                <td class="px-4 py-3">
+                    {% if sub.tier == "pro" %}
+                        <span class="bg-blue-900 text-blue-300 px-2 py-0.5 rounded text-xs font-medium">PRO</span>
+                    {% elif sub.tier == "team" %}
+                        <span class="bg-purple-900 text-purple-300 px-2 py-0.5 rounded text-xs font-medium">TEAM</span>
+                    {% else %}
+                        <span class="text-gray-500 text-xs">FREE</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3">
+                    {% if sub.is_active %}
+                        <span class="text-green-400 text-xs">● Активна</span>
+                    {% else %}
+                        <span class="text-red-400 text-xs">● Истекла</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3">
+                    {% if sub.is_gift %}
+                        <span class="text-yellow-400 text-xs">🎁 Подарок</span>
+                    {% else %}
+                        <span class="text-gray-400 text-xs">💳 Оплата</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3 text-gray-400 text-xs">{{ sub.started_at.strftime("%d.%m.%Y") }}</td>
+                <td class="px-4 py-3 text-gray-400 text-xs">
+                    {{ sub.expires_at.strftime("%d.%m.%Y") if sub.expires_at else "—" }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="px-4 py-8 text-center text-gray-500">Подписок нет</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

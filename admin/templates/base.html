@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+
+<nav class="bg-gray-900 border-b border-gray-800 px-6 py-3 flex items-center gap-1">
+    <span class="font-bold text-white mr-6">💪 FitFlow</span>
+    <a href="/admin"               class="px-3 py-2 rounded text-sm hover:bg-gray-800 transition">Дашборд</a>
+    <a href="/admin/users"         class="px-3 py-2 rounded text-sm hover:bg-gray-800 transition">Пользователи</a>
+    <a href="/admin/subscriptions" class="px-3 py-2 rounded text-sm hover:bg-gray-800 transition">Подписки</a>
+    <a href="/admin/payments"      class="px-3 py-2 rounded text-sm hover:bg-gray-800 transition">Платежи</a>
+    <a href="/admin/ai"            class="px-3 py-2 rounded text-sm hover:bg-gray-800 transition">🤖 AI</a>
+    <a href="/admin/grant" class="ml-auto px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded text-sm font-medium transition">
+        + Выдать подписку
+    </a>
+</nav>
+
+<main class="p-6 max-w-7xl mx-auto">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
