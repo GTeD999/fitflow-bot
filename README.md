@@ -1,64 +1,145 @@
-# FitFlow — AI Fitness Coach Telegram Bot
+# FitFlow — AI Fitness Coach (Telegram)
 
-A full-stack Telegram bot that generates personalized workout plans using Claude AI, tracks training sessions, and manages subscriptions via Telegram Stars.
+A **full-stack AI fitness coach** delivered as a Telegram bot — personalized workout plans, live guided sessions, progress tracking, and subscription tiers via Telegram Stars. Includes a FastAPI admin dashboard, PostgreSQL persistence, Redis queues, and Claude-powered coaching.
 
-## Features
+## Highlights
 
-- **AI workout planner** — personalized 4–8 week plans based on goals, level, and equipment
-- **Live workout mode** — guided sessions with rest timers and set logging
-- **Progress tracking** — stats, personal records, workout history
-- **AI coach** — ask training questions with context-aware responses
-- **Subscriptions** — Free / PRO / TEAM tiers via Telegram Stars (XTR)
-- **Admin panel** — FastAPI-based web dashboard
-- **Exercise library** — 500+ exercises with muscle group filters
+- **AI workout planner** — 4–8 week programs from goals, level, equipment, and schedule  
+- **Live workout mode** — rest timers, set logging, exercise substitutions  
+- **500+ exercise library** — muscle groups, equipment filters, animated references  
+- **AI coach chat** — context-aware answers using recent workouts and user profile  
+- **Progress analytics** — history, PRs, volume trends, streaks  
+- **Subscriptions** — Free / PRO / TEAM via Telegram Stars (XTR)  
+- **Admin webapp** — FastAPI dashboard for users, exercises, broadcasts  
+- **Background jobs** — Celery workers for reminders, plan generation, analytics  
+
+## Architecture
+
+```
+Telegram ──► aiogram bot (FSM, routers)
+                  │
+                  ▼
+            FastAPI (webhooks + admin API)
+                  │
+      ┌───────────┼───────────┐
+      ▼           ▼           ▼
+ PostgreSQL    Redis      Celery workers
+ (Supabase)   cache/queue   AI · notify
+      │
+      ▼
+ Claude API (Anthropic) — plans & chat
+```
 
 ## Tech stack
 
 | Layer | Technology |
-|-------|-----------|
+|-------|------------|
 | Bot | Python 3.12, aiogram 3 |
-| API | FastAPI |
-| Database | PostgreSQL 16 (Supabase), SQLAlchemy 2, Alembic |
-| Cache / Queue | Redis 7, Celery |
-| AI | Claude API (Anthropic) |
-| Payments | Telegram Stars |
+| API | FastAPI, Uvicorn |
+| ORM | SQLAlchemy 2, Alembic migrations |
+| Database | PostgreSQL 16 (Supabase-compatible URLs) |
+| Cache / queue | Redis 7, Celery |
+| AI | Anthropic Claude API |
+| Payments | Telegram Stars (XTR) |
 | Infra | Docker Compose, Nginx, GitHub Actions |
 
 ## Project structure
 
 ```
-bot/          Telegram handlers, FSM, routers
-core/         Business logic
-db/           SQLAlchemy models, Alembic migrations
-services/     AI, payments, notifications
-workers/      Celery background tasks
-webapp/       Admin dashboard
-admin/        Admin utilities
-docker/       Docker configs
+bot/           Telegram handlers, FSM states, inline keyboards
+core/          Domain logic, plan builders, subscription rules
+db/            SQLAlchemy models, Alembic versions
+services/      AI client, payments, notifications
+workers/       Celery tasks (plans, reminders, stats)
+webapp/        Admin UI routes & templates
+admin/         CLI utilities
+docker/        Compose files, Nginx config
+tests/         Unit & integration tests
 ```
 
 ## Getting started
 
+### Quick start (Docker)
+
 ```bash
 cp .env.example .env
-# Fill in your values (never commit .env)
+# Edit .env — BOT_TOKEN, DATABASE_URL, REDIS_URL, ANTHROPIC_API_KEY
 
 docker compose -f docker-compose.dev.yml up -d
 ```
 
+The bot runs in webhook or polling mode depending on your `WEBHOOK_HOST` configuration.
+
+### Local development (without Docker)
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn webapp.main:app --reload
+# Separate terminal: celery -A workers.app worker -l info
+# Separate terminal: python -m bot.main
+```
+
 ## Environment variables
 
-See `.env.example` for the full list. Required:
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `BOT_TOKEN` | Yes | Telegram bot token |
+| `DATABASE_URL` | Yes | Async Postgres (SQLAlchemy) |
+| `DATABASE_URL_SYNC` | Yes | Sync URL for Alembic |
+| `REDIS_URL` | Yes | Cache and session storage |
+| `CELERY_BROKER_URL` | Yes | Celery broker |
+| `ANTHROPIC_API_KEY` | Yes | Claude API |
+| `WEBHOOK_HOST` | Prod | Public HTTPS URL for webhook mode |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Admin | Dashboard login |
 
-- `BOT_TOKEN` — Telegram bot token
-- `DATABASE_URL` — PostgreSQL connection string
-- `REDIS_URL` — Redis connection string
-- `ANTHROPIC_API_KEY` — Claude API key
+See `.env.example` for pooler URLs when using Supabase.
+
+## Bot commands (overview)
+
+| Command | Action |
+|---------|--------|
+| `/start` | Onboarding, goal selection |
+| `/plan` | View or regenerate training plan |
+| `/workout` | Start live session |
+| `/stats` | Progress summary |
+| `/coach` | Ask the AI trainer |
+| `/subscribe` | Manage Stars subscription |
+
+## Admin dashboard
+
+FastAPI serves a lightweight admin UI for:
+
+- User search and subscription status  
+- Exercise CRUD and moderation  
+- Broadcast messages to segments  
+- Viewing Celery task health  
+
+Access at `/admin` with credentials from env.
+
+## Database migrations
+
+```bash
+alembic revision --autogenerate -m "describe change"
+alembic upgrade head
+```
+
+Migrations live in `db/versions/`.
+
+## Deployment
+
+- Use `docker-compose.yml` for production with Nginx TLS termination  
+- Set `WEBHOOK_PATH` and register webhook with Telegram  
+- Run Celery worker + beat as separate containers  
+- Configure Supabase connection pooler URLs for serverless-friendly Postgres  
 
 ## Security
 
-This repository contains **source code only**. No API keys, database credentials, or client data are included. All secrets are managed via environment variables.
+- Repository contains **source code only** — no tokens or DB passwords  
+- `.env` is gitignored; use secrets manager in production  
+- Validate Telegram webhook signatures and admin auth on all write endpoints  
 
 ## License
 
-Private / portfolio project.
+Portfolio / pet project.
